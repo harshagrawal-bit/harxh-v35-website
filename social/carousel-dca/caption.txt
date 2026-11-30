@@ -1,0 +1,43 @@
+POST CAPTION (Instagram carousel, Day 3)
+----------------------------------------
+How does a DCA gold bot actually work? Here's a real basket from our backtest 👇
+
+1. It opens one small trade. Most trades close right there, in profit.
+2. If gold moves the other way, it adds a layer at a better price. Each size is calculated: 0.01 → 0.02 → 0.02 → 0.03, not doubled.
+3. The average price moves closer to where gold is, so gold doesn't need to come all the way back. A partial bounce closes every layer together, in profit.
+4. Same 4 layers as a doubling bot, about half the total size. That means less pressure on your account.
+
+It runs on its own, 24 hours a day, Monday to Friday, and slows down when gold is trending.
+
+I post the live account results every day. Telegram link in bio.
+
+Trading involves risk. Not financial advice.
+
+Save this if DCA always confused you, and send it to a friend who trades gold.
+
+#XAUUSD #goldtrading #MT5 #forextrading #expertadvisor #tradingbot #algotrading #DCA
+
+
+SLIDE ALT TEXT (paste into "Advanced settings > Accessibility")
+----------------------------------------
+1: Title slide "How a DCA gold bot really works" with a price line that dips through four entry points and bounces back up.
+2: Price chart: one small 0.01 buy; price rises and the trade closes in profit.
+3: Price falls; the bot adds layers of 0.01, 0.02, 0.02 and 0.03; a dashed average-price line steps down with it.
+4: After the last layer, price bounces part of the way back, crosses the average price, and all layers close in profit.
+5: Bar comparison: a doubling bot's layers 0.01, 0.02, 0.04, 0.08 (total 0.15 lots) against Harxh's V35's real layers 0.01, 0.02, 0.02, 0.03 (total 0.08 lots).
+
+
+HINDI VERSION OF THE CAPTION (optional)
+----------------------------------------
+DCA gold bot असल में कैसे काम करता है? हमारे backtest की एक असली basket 👇
+
+1. पहले एक छोटा trade। ज़्यादातर trades यहीं profit में बंद हो जाते हैं।
+2. Gold उल्टा चले तो bot बेहतर price पर layer जोड़ता है। हर size calculate होता है: 0.01 → 0.02 → 0.02 → 0.03, double नहीं।
+3. Average price gold के पास आ जाता है, इसलिए पूरा वापस आने की ज़रूरत नहीं। थोड़ा सा bounce सारे layers को profit में बंद कर देता है।
+4. Doubling bot जितने ही 4 layers, लेकिन कुल size लगभग आधा। यानी account पर कम दबाव।
+
+सोमवार से शुक्रवार, 24 घंटे खुद चलता है, और trend में धीमा हो जाता है।
+
+रोज़ live account के रिज़ल्ट post करता हूँ। Telegram link bio में है।
+
+Trading में risk है। ये financial advice नहीं है।

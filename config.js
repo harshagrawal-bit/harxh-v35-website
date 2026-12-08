@@ -3,7 +3,7 @@
 //  details from here. Leave a value "" to hide that button.
 // ============================================================
 window.SITE = {
-  botName: "Harxh's V35",
+  botName: "Harxh's V35 / V37",
   // WhatsApp number for chats: country code + number, digits only (e.g. "919876543210")
   whatsappNumber: "919767429262",
   // WhatsApp Community invite link (https://chat.whatsapp.com/...)
@@ -14,10 +14,12 @@ window.SITE = {
   // the page Razorpay sends people to after they pay. Turn on "approve new members" for it.
   buyersGroup: "",
   // The bot file buyers download on thanks.html. Must be the LICENSED sale build (it won't trade without a key).
-  botFile: "downloads/harxhs-v35.ex5",
+  // Empty = no download on the site: buyers message us on WhatsApp and we send the bot file there.
+  botFile: "",
   // Razorpay payment link or page (https://rzp.io/... or https://pages.razorpay.com/...).
-  // Empty = the Buy button opens WhatsApp instead.
+  // Empty = the Buy button opens WhatsApp instead. "razorpay" is the V35 (gold) link, "razorpayV37" the V37 (BTC) link.
   razorpay: "",
+  razorpayV37: "",
   // Public live-account tracking page (Myfxbook / FXBlue). Empty = hidden.
   liveTracking: "",
 
@@ -28,7 +30,7 @@ window.SITE = {
   gstin: "",              // e.g. "27ABCDE1234F1Z5" (shown in the footer when filled)
   price: "12,000",
 
-  // Your long continuous test (e.g. 3 years). Hidden while "years" is empty.
+  // Your long continuous V35 test (e.g. 3 years). Hidden while "years" is empty.
   // Copy the numbers from your MT5 report (Strategy Tester > right-click > Save as Report).
   // Use ₹ on a ₹60,000 cent account, and include stop-outs so the page stays honest.
   longTest: {
@@ -41,5 +43,5 @@ window.SITE = {
       // { year: "2025", result: "+₹00,000", detail: "..." },
     ]
   },
-  lastUpdated: "22 October 2026"
+  lastUpdated: "8 December 2026"
 };

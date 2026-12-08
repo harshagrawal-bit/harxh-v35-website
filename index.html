@@ -139,7 +139,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
 .shot{margin:0;border-radius:var(--r);overflow:hidden;background:var(--panel);border:1px solid var(--stroke)}
 .shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.shot img.fit{aspect-ratio:auto;height:auto}
 .shot figcaption{padding:12px 16px;font-size:.88rem;color:var(--muted);border-top:1px solid var(--stroke)}
 @media (max-width:860px){
   .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;margin-inline:-18px;padding-inline:18px;gap:12px;scrollbar-width:none}
@@ -198,18 +197,21 @@ details.weeks summary p{color:var(--mint);font:600 .85rem var(--f-mono);margin-t
 .wk.bad .r{color:var(--risk)}
 .wk.hd{font:600 .7rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 @media (max-width:760px){ .wk{grid-template-columns:1fr auto;row-gap:6px;padding:12px 16px} .wk .w{grid-column:1/-1;font-size:.86rem} .wk .meter{grid-column:1/-1} .wk.hd{display:none} details.weeks summary{padding:16px} .weeks .intro{padding:0 16px 8px;font-size:.86rem} }
-.rep{display:grid;margin:0}
-.rep div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-top:1px solid var(--stroke);font-size:.93rem;color:var(--muted)}
-.rep div:first-child{border-top:0;padding-top:0}
-.rep dt{min-width:0}
-.rep dd{margin:0;font:600 .93rem var(--f-mono);color:var(--text);text-align:right;white-space:nowrap}
-.rep .up{color:var(--mint)} .rep .down{color:var(--risk)}
-details.more{margin-top:14px;padding:0;overflow:hidden}
-details.more summary{padding:20px 22px;min-height:0}
-details.more summary p{color:var(--muted);font:500 .85rem var(--f-mono);margin-top:4px}
-details.more .in{padding:0 22px 22px}
-details.more img{width:100%;height:auto;border-radius:14px;background:#fff}
-@media (max-width:760px){ details.more summary{padding:16px} details.more .in{padding:0 16px 16px} }
+.tiles{margin-top:14px}
+.tiles .bad{color:var(--risk)}
+.chart .neg{fill:var(--risk)}
+.chart .neg:hover,.chart .neg:focus{fill:#FFC2AE;outline:none}
+.calm{margin-top:14px}
+.dg{display:grid;gap:3px}
+.dg .r{display:grid;grid-template-columns:34px repeat(31,1fr);gap:3px;align-items:center}
+.dg .r span{font:500 .72rem var(--f-mono);color:var(--dim)}
+.dg i{aspect-ratio:1;border-radius:22%;background:rgba(255,255,255,.09)}
+.dg i.on{background:var(--gold2)}
+@media (max-width:620px){ .dg,.dg .r{gap:2px} .dg .r{grid-template-columns:28px repeat(31,1fr)} .dg .r span{font-size:.62rem} }
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;color:var(--muted);font-size:.9rem}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:13px;height:13px;border-radius:4px;background:var(--gold2)}
+.key i.idle{background:rgba(255,255,255,.16)}
 .fine{color:var(--dim);font-size:.84rem;margin-top:16px;max-width:90ch}
 
 /* bot switch: V37 (BTC) / V35 (gold) */
@@ -385,7 +387,7 @@ footer .wrap{display:grid;gap:16px}
     <div class="hero-copy load">
       <span class="badge"><b>NEW</b><span data-hi="V37 आ गया: BTC के लिए नया bot">V37 is here: the new bot for BTC</span></span>
       <h1><span class="line" data-hi="Gold और BTC,">Gold and BTC,</span><span class="line gold" data-hi="अब पूरी तरह automatic.">fully on autopilot.</span></h1>
-      <p class="lede" data-hi="MetaTrader 5 के लिए दो bots। V35 gold (XAUUSD) trade करता है; नया V37 BTC trade करता है। दोनों आपके MT5 account पर खुद चलते हैं। कोई भी 7 दिन free चलाकर देखिए, पसंद आए तभी खरीदिए।">Two bots for MetaTrader 5. V35 trades gold (XAUUSD); the new V37 trades BTC. Each one runs by itself on your MT5 account. Try either free for 7 days and buy only if you like it.</p>
+      <p class="lede" data-hi="MetaTrader 5 के लिए दो bots। V35 gold (XAUUSD) trade करता है; नया V37 BTC trade करता है, और सिर्फ़ शांत market वाले दिनों में। दोनों आपके MT5 account पर खुद चलते हैं। कोई भी 7 दिन free चलाकर देखिए, पसंद आए तभी खरीदिए।">Two bots for MetaTrader 5. V35 trades gold (XAUUSD); the new V37 trades BTC, and only on calm market days. Each one runs by itself on your MT5 account. Try either free for 7 days and buy only if you like it.</p>
       <div class="btn-row">
         <a class="btn btn-gold" data-link="demo" href="#price" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-hi="7 दिन Free Demo लें">Start 7-day free demo</span></a>
         <a class="btn btn-glass" data-link="telegram" data-hide-empty href="#live" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.3L2.9 11.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.6-1.4zM8.6 14.3l9.8-6.2c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4-1.8-4.8z"/></svg><span data-hi="लाइव रिज़ल्ट देखें">See live results</span></a>
@@ -400,19 +402,19 @@ footer .wrap{display:grid;gap:16px}
     <div class="device">
       <div class="screen">
         <div class="scr-top">
-          <span class="t">Harxh's V37<span>XAUUSD · M1</span></span>
+          <span class="t">Harxh's V37<span>BTCUSD · M1</span></span>
           <span class="live"><i></i>AUTO</span>
         </div>
-        <div class="scr-big"><b class="mono">₹71,291</b><span data-hi="₹5,000 से">from ₹5,000</span></div>
-        <p class="scr-sub" data-hi="V37 backtest · XAUUSD · 14–31 अगस्त 2026 · ₹5,000 cent account। ये सिर्फ़ 17 दिन की एक window है; एक दूसरे test में पूरा deposit चला गया।">V37 backtest · XAUUSD · 14–31 Aug 2026 · ₹5,000 cent account. One 17-day window; in another test the full deposit was lost.</p>
+        <div class="scr-big"><b class="mono">₹14,935</b><span data-hi="₹5,000 से">from ₹5,000</span></div>
+        <p class="scr-sub" data-hi="V37 backtest · BTCUSD · जनवरी–नवंबर 2026 · ₹5,000 cent account, 0.02 lot। पुराने रिज़ल्ट आगे की guarantee नहीं हैं।">V37 backtest · BTCUSD · Jan–Nov 2026 · ₹5,000 cent account, 0.02 lot. Past results don't guarantee future returns.</p>
         <div class="spark" id="spark"></div>
         <div class="scr-stats">
-          <div><b data-hi="3.6 दिन">3.6 days</b><span data-hi="2× तक पहुँचने में">To reach 2×</span></div>
-          <div><b>87.4%</b><span data-hi="Trades profit में">Trades in profit</span></div>
-          <div><b>−24.8%</b><span data-hi="सबसे बड़ी गिरावट">Biggest balance drop</span></div>
+          <div><b>+199%</b><span data-hi="11 महीने में">In 11 months</span></div>
+          <div><b>8 / 11</b><span data-hi="महीने profit में">Months in profit</span></div>
+          <div><b>−35%</b><span data-hi="सबसे बड़ी गिरावट">Biggest dip</span></div>
         </div>
       </div>
-      <div class="float f1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span data-hi="3.6 दिन में 2×">2× in 3.6 days</span><small data-hi="अगस्त 2026 का backtest">Aug 2026 backtest</small></span></div>
+      <div class="float f1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span data-hi="11 महीने में +199%">+199% in 11 months</span><small data-hi="V37 · 2026 का backtest">V37 · 2026 backtest</small></span></div>
       <div class="float f2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span><span data-hi="2 दिन money-back">2-day money-back</span><small data-hi="2 trading days के अंदर">Within 2 trading days</small></span></div>
     </div>
   </div>
@@ -421,7 +423,7 @@ footer .wrap{display:grid;gap:16px}
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="track" id="track">
-    <span data-hi="7 दिन Free Demo">7-day free demo</span><span data-hi="2 दिन Money-back">2-day money-back</span><span data-hi="V35: Gold (XAUUSD) के लिए">V35 for gold (XAUUSD)</span><span data-hi="नया: V37, BTC के लिए">New: V37 for BTC</span><span data-hi="1 licence पर 5 accounts">5 accounts per licence</span><span data-hi="असली tick data पर tested">Tested on real tick data</span><span data-hi="Screen-share पर setup">Setup on a screen-share call</span><span data-hi="Hindi और English support">Hindi &amp; English support</span><span data-hi="रोज़ लाइव screenshots">Daily live screenshots</span>
+    <span data-hi="7 दिन Free Demo">7-day free demo</span><span data-hi="2 दिन Money-back">2-day money-back</span><span data-hi="V35: Gold (XAUUSD) के लिए">V35 for gold (XAUUSD)</span><span data-hi="नया: V37, BTC के लिए">New: V37 for BTC</span><span data-hi="V37 सिर्फ़ शांत दिनों में trade करता है">V37 trades only on calm days</span><span data-hi="1 licence पर 5 accounts">5 accounts per licence</span><span data-hi="असली tick data पर tested">Tested on real tick data</span><span data-hi="Screen-share पर setup">Setup on a screen-share call</span><span data-hi="Hindi और English support">Hindi &amp; English support</span><span data-hi="रोज़ लाइव screenshots">Daily live screenshots</span>
   </div>
 </div>
 
@@ -434,8 +436,7 @@ footer .wrap{display:grid;gap:16px}
       <p class="lede" data-hi="हर दिन का रिज़ल्ट Telegram पर डालते हैं, अच्छे दिन भी और मुश्किल दिन भी। Free join कीजिए और खरीदने से पहले खुद देखिए।">We post every day's results on Telegram, good days and hard days. Join free and watch before you buy.</p>
     </div>
     <div class="shots">
-      <figure class="shot rv"><img class="fit" src="images/v37-account-history.jpg" width="719" height="500" alt="MT5 account history for BTCUSD: deposit 5,000.00, profit 8,257.70, balance 13,257.70, with three closed trades from 26 and 27 November 2026, one of them a loss of 217.41" loading="lazy"><figcaption data-hi="V37 · Account history · BTCUSD · MT5">V37 · Account history · BTCUSD · MT5</figcaption></figure>
-      <!-- More screenshots: put them in images/ as live-1.jpg, live-2.jpg, live-3.jpg. A missing image is simply left out. -->
+      <!-- Put real screenshots in images/ as live-1.jpg, live-2.jpg, live-3.jpg. A missing image is simply left out. -->
       <figure class="shot rv"><img src="images/live-1.jpg" alt="Live MT5 account history" loading="lazy" data-ph><figcaption data-hi="लाइव account · trade history">Live account · trade history</figcaption></figure>
       <figure class="shot rv"><img src="images/live-2.jpg" alt="Bot dashboard on an MT5 chart" loading="lazy" data-ph><figcaption data-hi="Chart पर bot का dashboard">Bot dashboard on the chart</figcaption></figure>
       <figure class="shot rv"><img src="images/live-3.jpg" alt="Monthly result from a live account" loading="lazy" data-ph><figcaption data-hi="लाइव account · महीने का रिज़ल्ट">Live account · month result</figcaption></figure>
@@ -465,7 +466,7 @@ footer .wrap{display:grid;gap:16px}
       <button type="button" role="tab" id="tab-v37" aria-selected="true" aria-controls="bot-v37" data-bot="v37">
         <span class="pk-top"><b>V37</b><i>NEW</i></span>
         <span class="pk-t" data-hi="BTC के लिए">For BTC</span>
-        <span class="pk-s" data-hi="₹5,000 का cent account · gold और US30 के sets भी">₹5,000 cent account · sets for gold and US30 too</span>
+        <span class="pk-s" data-hi="₹5,000 का cent account · सिर्फ़ शांत दिनों में trade">₹5,000 cent account · trades only on calm days</span>
       </button>
       <button type="button" role="tab" id="tab-v35" aria-selected="false" aria-controls="bot-v35" data-bot="v35">
         <span class="pk-top"><b>V35</b></span>
@@ -482,69 +483,65 @@ footer .wrap{display:grid;gap:16px}
   <div class="wrap">
     <div class="head">
       <span class="label" data-hi="V37 · असली ticks पर backtest">V37 · Backtest on real ticks</span>
-      <h2 data-hi="₹5,000 से शुरू, <span class=&quot;gold&quot; style=&quot;white-space:nowrap&quot;>3.6 दिन में 2×</span>">₹5,000 start, <span class="gold" style="white-space:nowrap">2× in 3.6 days</span></h2>
-      <p class="lede" data-hi="MT5 strategy tester, 100% असली ticks और असली spreads: XAUUSD, 14–31 अगस्त 2026, leverage 1:2000, ₹5,000 के cent account के हिसाब से। ये 17 दिन की एक अच्छी window है, आगे का वादा नहीं।">MT5 strategy tester on 100% real ticks with real spreads: XAUUSD, 14 to 31 August 2026, leverage 1:2000, shown for a ₹5,000 cent account. This is one strong 17-day window, not a forecast.</p>
+      <h2 data-hi="₹5,000 account पर <span class=&quot;gold&quot; style=&quot;white-space:nowrap&quot;>+₹9,935</span>, 11 महीने में">₹5,000 account, <span class="gold" style="white-space:nowrap">+₹9,935</span> in 11 months</h2>
+      <p class="lede" data-hi="MT5 strategy tester, असली ticks: BTCUSD, 1 जनवरी – 30 नवंबर 2026, 0.02 lot, ₹5,000 के cent account के हिसाब से।">MT5 strategy tester on real ticks: BTCUSD, 1 January to 30 November 2026, 0.02 lot, shown for a ₹5,000 cent account.</p>
     </div>
     <div class="res">
       <div class="panel rv" id="v37Eq">
-        <div class="ph"><div><h3 data-hi="17 दिन में account balance">Account balance over the 17 days</h3><p data-hi="बंद हुए trades के बाद का balance">Balance after closed trades</p></div><span class="v gold mono">₹71,291</span></div>
+        <div class="ph"><div><h3 data-hi="Account balance, हर दिन">Account balance, day by day</h3><p data-hi="बंद हुए trades के बाद · ₹5,000 से शुरू">After closed trades · started at ₹5,000</p></div><span class="v gold mono">₹14,935</span></div>
         <div class="chart" id="v37Chart"><div class="tip" id="v37Tip"></div></div>
       </div>
-      <div class="panel rv" id="v37Rep">
-        <div class="ph"><div><h3 data-hi="MT5 report के आँकड़े">From the MT5 report</h3><p>XAUUSD · M1 · 14–31 Aug 2026</p></div></div>
-        <dl class="rep">
-          <div><dt data-hi="कुल profit">Net profit</dt><dd class="up">+₹66,291</dd></div>
-          <div><dt data-hi="2× तक पहुँचने का समय">Time to reach 2×</dt><dd data-hi="3.6 दिन">3.6 days</dd></div>
-          <div><dt data-hi="कुल trades">Total trades</dt><dd>3,053</dd></div>
-          <div><dt data-hi="Profit वाले trades">Trades in profit</dt><dd>87.42%</dd></div>
-          <div><dt>Profit factor</dt><dd>2.28</dd></div>
-          <div><dt data-hi="औसत profit / औसत loss">Average win / average loss</dt><dd>₹44.30 / −₹135.29</dd></div>
-          <div><dt data-hi="सबसे बड़ा loss वाला trade">Largest losing trade</dt><dd class="down">−₹6,628.86</dd></div>
-          <div><dt data-hi="Balance की सबसे बड़ी गिरावट">Biggest balance drop</dt><dd class="down">−₹23,493.61 (24.79%)</dd></div>
-          <div><dt data-hi="Equity drawdown (relative)">Equity drawdown, relative</dt><dd class="down">67.02%</dd></div>
-        </dl>
+      <div class="panel rv" id="v37Mo">
+        <div class="ph"><div><h3 data-hi="हर महीने का profit या loss">Profit or loss each month</h3><p data-hi="2026 · 0.02 lot · ₹ में">2026 · 0.02 lot · in ₹</p></div><span class="v mono">8<small style="font:500 .75rem var(--f-mono);color:var(--muted)" data-hi=" / 11 महीने profit में"> of 11 up</small></span></div>
+        <div class="chart" id="v37MoChart"><div class="tip" id="v37MoTip"></div></div>
       </div>
     </div>
-
-    <details class="panel more rv">
-      <summary><span><h3 data-hi="पूरी MT5 report देखें">See the full MT5 report</h3><p data-hi="वही report जो reel में दिखाई गई है (tester USD में गिनता है)">The same report shown in the reel (the tester counts in USD)</p></span></summary>
-      <div class="in"><a href="images/v37-backtest-report.png" target="_blank" rel="noopener"><img src="images/v37-backtest-report.png" width="1640" height="1240" loading="lazy" alt="MetaTrader 5 Strategy Tester Report. Expert: Harxh's V37. Symbol XAUUSDm, period M1, 14 to 31 August 2026, initial deposit 5,000.00 USD, leverage 1:2000, history quality 100% real ticks. Total net profit 66,291.00, profit factor 2.28, 3,053 trades with 87.42% in profit, balance drawdown maximal 23,493.61 (24.79%), equity drawdown relative 67.02%."></a></div>
-    </details>
-    <p class="fine" data-hi="Backtest: MetaTrader 5, &quot;every tick based on real ticks&quot;, Exness XAUUSDm, M1, leverage 1:2000। MT5 tester ने ये test USD में $5,000 से चलाया, जैसा report में दिखता है; ₹ के आँकड़े वही run ₹5,000 के cent account के हिसाब से दिखाते हैं ($1 = ₹88 पर ₹5,000 लगभग 5,700 US cents)। Balance ₹94,785 तक गया; test के अंत में ₹23,494 के loss वाले trades खुले थे, और आख़िरी ₹71,291 में वो loss शामिल है। Backtest और पुराने रिज़ल्ट आगे के returns की guarantee नहीं हैं; आपके broker के spread, slippage और execution से live रिज़ल्ट अलग हो सकते हैं।">Backtest: MetaTrader 5, "every tick based on real ticks", Exness XAUUSDm, M1, leverage 1:2000. The MT5 tester ran this test in USD from a $5,000 start, as the report shows; the ₹ figures show the same run scaled to a ₹5,000 cent account (at $1 = ₹88, ₹5,000 is about 5,700 US cents). The balance reached ₹94,785; the test ended with open trades ₹23,494 in loss, and the final ₹71,291 includes that loss. Backtests and past results don't guarantee future returns, and live results can differ with your broker's spreads, slippage and execution.</p>
+    <div class="years tiles">
+      <div class="rv"><b class="gold">+199%</b><span data-hi="₹5,000 पर, 11 महीने में">on the ₹5,000 start, in 11 months</span></div>
+      <div class="rv"><b data-hi="11 में से 8">8 of 11</b><span data-hi="महीने profit में ख़त्म हुए">months ended in profit</span></div>
+      <div class="rv"><b>91.8%</b><span data-hi="trades profit में बंद हुए">of trades closed in profit</span></div>
+      <div class="rv"><b class="bad">₹3,410</b><span data-hi="₹5,000 का account सबसे नीचे यहाँ तक गया, खुले trades के साथ">the lowest the ₹5,000 account went, open trades included</span></div>
+    </div>
+    <div class="panel calm rv">
+      <div class="ph"><div><h3 data-hi="V37 ज़्यादातर दिन इंतज़ार करता है">V37 waits on most days</h3><p data-hi="हर डिब्बा 2026 का एक दिन है">Each square is one day of 2026</p></div><span class="v mono">89<small style="font:500 .75rem var(--f-mono);color:var(--muted)" data-hi=" / 334 दिन"> of 334 days</small></span></div>
+      <div id="v37Days"></div>
+      <div class="key"><span><i></i><span data-hi="V37 ने trades लगाए (89 दिन)">V37 placed trades (89 days)</span></span><span><i class="idle"></i><span data-hi="V37 बाहर रहा (245 दिन)">V37 stayed out (245 days)</span></span></div>
+    </div>
+    <p class="fine" data-hi="Backtest: MetaTrader 5, &quot;every tick based on real ticks&quot;, Exness BTCUSDm, leverage 1:2000, fixed 0.02 start lot, बिना compounding। MT5 tester ने ये test USD में $5,000 से चलाया; ₹ के आँकड़े वही run ₹5,000 के cent account के हिसाब से दिखाते हैं ($1 = ₹88 पर ₹5,000 लगभग 5,700 US cents)। ये एक ही अवधि का backtest है, live trading नहीं। Calm-day वाला rule इसी 2026 के data पर चुना गया है, और ऐसे चुना गया rule बाद में अक्सर कम अच्छा चलता है। आपके broker के spread, slippage और execution से भी live रिज़ल्ट अलग हो सकते हैं।">Backtest: MetaTrader 5, "every tick based on real ticks", Exness BTCUSDm, leverage 1:2000, fixed 0.02 start lot, no compounding. The MT5 tester ran it in USD from a $5,000 start; the ₹ figures show the same run for a ₹5,000 cent account (at $1 = ₹88, ₹5,000 is about 5,700 US cents). This is a backtest of one period, not live trading. The calm-day rule was chosen on this same 2026 data, and a rule chosen that way usually does worse afterwards. Live results can also differ with your broker's spreads, slippage and execution.</p>
   </div>
 </section>
 
 <section id="v37-features" style="padding-top:0">
   <div class="wrap">
     <div class="head">
-      <span class="label" data-hi="V37 · फ़ीचर्स">V37 · Features</span>
-      <h2 data-hi="<span class=&quot;gold&quot;>V37</span> में क्या अलग है">What makes <span class="gold">V37 different</span></h2>
+      <span class="label" data-hi="V37 · कैसे काम करता है">V37 · How it works</span>
+      <h2 data-hi="<span class=&quot;gold&quot;>शांत दिनों</span> में trade, बाकी दिन इंतज़ार">Trades on <span class="gold">calm days</span>, waits on the rest</h2>
     </div>
     <div class="feats">
       <article class="card hl rv">
         <span class="ico" aria-hidden="true">01</span>
-        <h3 data-hi="Volatility के हिसाब से entries">Volatility-aware entries</h3>
-        <p data-hi="Lot size और entries की दूरी market volatility (ATR) के हिसाब से बदलती है। Market तेज़ हो तो entries दूर-दूर लगती हैं।">Lot size and the spacing between entries follow market volatility (ATR). When the market speeds up, entries sit further apart.</p>
+        <h3 data-hi="Market का mood देखता है">Checks the market's mood</h3>
+        <p data-hi="V37 हर दिन देखता है कि BTC पिछले दिन कितना हिला, और उसे पिछले एक साल से मिलाता है। इससे पता चलता है कि market शांत है या तेज़। Traders इसे market regime कहते हैं।">Each day V37 looks at how much BTC moved the day before and compares it with the past year. That tells it whether the market is calm or wild. Traders call this the market regime.</p>
       </article>
       <article class="card hl rv">
         <span class="ico" aria-hidden="true">02</span>
-        <h3 data-hi="BTC में order-flow data">Order-flow data on BTC</h3>
-        <p data-hi="BTC के लिए V37 Binance exchange का depth-of-market data इस्तेमाल करता है।">For BTC, V37 uses depth-of-market data from the Binance exchange.</p>
+        <h3 data-hi="शांत market में ही नए trades">Starts only when it's calm</h3>
+        <p data-hi="Trades का नया set तभी शुरू होता है जब पिछला दिन सबसे शांत दिनों (सबसे शांत 20%) में हो। 2026 के test में इसने 334 में से 89 दिन trades लगाए और बाकी दिन इंतज़ार किया।">A new set of trades starts only after one of the calmest days (the calmest 20%). In the 2026 test it placed trades on 89 of 334 days and waited on the rest.</p>
       </article>
       <article class="card hl rv">
         <span class="ico" aria-hidden="true">03</span>
-        <h3 data-hi="पहले बढ़ाइए, फिर निकालिए">Grow, then withdraw</h3>
-        <p data-hi="14–31 अगस्त 2026 के backtest में ₹5,000 का cent account 3.6 दिन में 2× हुआ। Account double हो जाए तो शुरुआती capital निकाल लीजिए और profit पर trade करते रहिए। Double होना पक्का नहीं है।">In the 14–31 Aug 2026 backtest a ₹5,000 cent account reached 2× in 3.6 days. Once the account has doubled, take your starting capital out and keep trading the profit. Doubling is not guaranteed.</p>
+        <h3 data-hi="हर set पर stop">A stop on every set of trades</h3>
+        <p data-hi="Price पहली entry से 1.5% उल्टा चला जाए तो V37 वो set बंद करके loss ले लेता है। पकड़कर बैठा नहीं रहता।">If price moves 1.5% against the first entry, V37 closes that set and takes the loss. It doesn't keep holding and hoping.</p>
       </article>
       <article class="card rv">
         <span class="ico" aria-hidden="true">04</span>
-        <h3 data-hi="हर market का अलग set">Diversified sets</h3>
-        <p data-hi="BTC, gold और US30 के लिए अलग-अलग sets, ताकि पूरा risk एक ही market पर न रहे।">Separate sets for BTC, gold and US30, so your risk is not all in one market.</p>
+        <h3 data-hi="छोटे trades">Short trades</h3>
+        <p data-hi="Test में एक trade औसतन करीब 36 मिनट चला और 91.8% trades profit में बंद हुए। Loss वाले trades, profit वाले trades से बड़े थे।">In the test a trade lasted about 36 minutes on average and 91.8% of trades closed in profit. The losing trades were bigger than the winning ones.</p>
       </article>
       <article class="card rv">
         <span class="ico" aria-hidden="true">05</span>
-        <h3 data-hi="तय risk">Defined risk</h3>
-        <p data-hi="जितना deposit किया है, loss उससे ज़्यादा नहीं हो सकता (negative-balance protection वाला broker लीजिए)। लेकिन पूरा deposit जा सकता है, इसलिए उतना ही डालिए जितना खोना आप झेल सकें।">You can't lose more than you deposit (use a broker with negative-balance protection). You can lose all of it, so only deposit what you can afford to lose.</p>
+        <h3 data-hi="BTC के लिए बना">Made for BTC</h3>
+        <p data-hi="BTCUSD पर बना और tested, जनवरी से नवंबर 2026 के असली tick data पर।">Built and tested on BTCUSD, on real tick data from January to November 2026.</p>
       </article>
       <article class="card rv">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg></span>
@@ -689,13 +686,14 @@ footer .wrap{display:grid;gap:16px}
         </div>
         <p style="margin-top:14px" data-hi="इसलिए <b>profit हर महीने निकालते रहिए</b>, ₹60,000 पर 0.01 lot से ज़्यादा मत लगाइए, और सिर्फ़ उतना पैसा लगाइए जितना खोने पर ज़िंदगी पर असर न पड़े। ये guaranteed income नहीं है; forex/CFD trading पर भारत में RBI/FEMA के नियम लागू होते हैं।">So <b>withdraw your profit every month</b>, don't go above 0.01 lot per ₹60,000, and only use money you can afford to lose. This is not guaranteed income; RBI/FEMA rules apply to forex and CFD trading in India.</p>
         <span class="label sub">V37 · BTC</span>
-        <p data-hi="V37 price उल्टा जाने पर और entries जोड़ता है और ज़्यादा leverage पर चलता है। ज़्यादातर trades profit में बंद होते हैं (ऊपर के test में 87%), लेकिन औसत loss औसत profit से लगभग तीन गुना बड़ा है, और एक तेज़ एकतरफ़ा move पूरा account खत्म कर सकता है। नीचे हमारे अपने gold tests हैं, हर एक ₹5,000 के cent account के हिसाब से, नया शुरू।">V37 adds entries when price moves against it and runs on high leverage. Most trades close in profit (87% in the test above), but the average loss is about three times the average win, and one fast one-way move can wipe out the account. These are our own gold tests, each started fresh and shown for a ₹5,000 cent account.</p>
+        <p data-hi="V37 price उल्टा जाने पर और entries जोड़ता है, इसलिए खुले trades का loss balance chart में दिखने वाले से बड़ा हो सकता है। ज़्यादातर trades profit में बंद हुए (91.8%), लेकिन औसत loss औसत profit से लगभग छह गुना बड़ा था। ये एक साल का एक backtest है, ₹5,000 के cent account के हिसाब से, live trading नहीं।">V37 adds entries when price moves against it, so the loss on open trades can be bigger than the balance chart shows. Most trades closed in profit (91.8%), but an average loss was about six times an average win. This is one backtest of one year, shown for a ₹5,000 cent account, not live trading.</p>
         <div class="yr">
-          <div class="yr-row"><span class="mono">14–31 Aug 2026</span><span data-hi="17 दिन, balance ₹94,785 तक गया">17 days, balance went as high as ₹94,785</span><b class="up">+₹66,291</b></div>
-          <div class="yr-row"><span class="mono">30 Aug 2026</span><span data-hi="ऊपर के नतीजे में शामिल: test के अंत में खुले loss वाले trades">Included above: losing trades still open when the test ended</span><b class="down">−₹23,494</b></div>
-          <div class="yr-row"><span class="mono">28 Jan 2026</span><span data-hi="16:09 तक ₹16,322, उसी दिन 18:33 पर account खत्म">₹16,322 by 16:09, wiped out at 18:33 the same day</span><b class="down" data-hi="Deposit गया">Deposit lost</b></div>
+          <div class="yr-row"><span class="mono">Jan – Nov 2026 · 0.02 lot</span><span data-hi="8 महीने profit में, 3 loss में (सबसे बुरा: मार्च, −₹536)">8 months in profit, 3 in loss (worst: March, −₹536)</span><b class="up">+₹9,935</b></div>
+          <div class="yr-row"><span class="mono">Lowest point · 0.02 lot</span><span data-hi="खुले trades के साथ ₹5,000 का account ₹3,410 तक गिरा">With open trades, the ₹5,000 account fell to ₹3,410</span><b class="down">−₹1,590</b></div>
+          <div class="yr-row"><span class="mono">Same test · 0.05 lot</span><span data-hi="Profit ज़्यादा (+₹32,428), लेकिन बीच में account ₹1,043 तक गिर गया">More profit (+₹32,428), but the account fell to ₹1,043 on the way</span><b class="down">−₹3,957</b></div>
+          <div class="yr-row"><span class="mono" data-hi="एक बड़ा महीना">One big month</span><span data-hi="पूरे साल के profit का 48% अकेले सितंबर से आया">September alone made 48% of the whole year's profit</span><b>48%</b></div>
         </div>
-        <p style="margin-top:14px" data-hi="इसलिए <b>account double होते ही शुरुआती capital निकाल लीजिए</b>, और सिर्फ़ उतना पैसा लगाइए जिसे पूरा खोना आप झेल सकें।">So <b>take your starting capital out as soon as the account has doubled</b>, and only put in money you can afford to lose completely.</p>
+        <p style="margin-top:14px" data-hi="इसलिए <b>छोटे lot पर ही रहिए (₹5,000 पर 0.02)</b>, profit के लालच में lot मत बढ़ाइए, और सिर्फ़ उतना पैसा लगाइए जिसे पूरा खोना आप झेल सकें। Calm-day वाला rule इसी 2026 के data पर चुना गया है, इसलिए असली रिज़ल्ट test से कम मानकर चलिए।">So <b>stay on the small lot (0.02 on ₹5,000)</b>, don't raise it to chase profit, and only put in money you can afford to lose completely. The calm-day rule was chosen on this same 2026 data, so expect real results to be lower than the test.</p>
       </div>
     </div>
   </div>
@@ -709,13 +707,14 @@ footer .wrap{display:grid;gap:16px}
       <h2 data-hi="लोग अक्सर <span class=&quot;gold&quot;>ये पूछते हैं</span>">What people <span class="gold">usually ask</span></h2>
     </div>
     <div class="faq">
-      <details class="rv"><summary data-hi="कौन सा bot लूँ?">Which bot should I pick?</summary><div class="a" data-hi="V35 gold (XAUUSD) trade करता है और cent account पर हर 0.01 lot के लिए ₹60,000 चाहिए। V37 BTC के लिए नया bot है; ये ₹5,000 के cent account पर चलता है और इसमें gold और US30 के sets भी हैं। समझ न आए तो WhatsApp पर पूछ लीजिए।">V35 trades gold (XAUUSD) and needs ₹60,000 per 0.01 lot on a cent account. V37 is the new bot for BTC; it runs on a ₹5,000 cent account and also has sets for gold and US30. If you're not sure, ask us on WhatsApp.</div></details>
+      <details class="rv"><summary data-hi="कौन सा bot लूँ?">Which bot should I pick?</summary><div class="a" data-hi="V35 gold (XAUUSD) trade करता है और cent account पर हर 0.01 lot के लिए ₹60,000 चाहिए। V37 BTC के लिए नया bot है; ये ₹5,000 के cent account पर चलता है और सिर्फ़ शांत market वाले दिनों में trade करता है। समझ न आए तो WhatsApp पर पूछ लीजिए।">V35 trades gold (XAUUSD) and needs ₹60,000 per 0.01 lot on a cent account. V37 is the new bot for BTC; it runs on a ₹5,000 cent account and trades only on calm market days. If you're not sure, ask us on WhatsApp.</div></details>
       <details class="rv"><summary data-hi="शुरू करने के लिए क्या चाहिए?">What do I need to start?</summary><div class="a" data-hi="तीन चीज़ें: ऐसे broker का MT5 account जिसमें hedging, cent account और आपके bot का market हो (V35 के लिए XAUUSD, V37 के लिए BTCUSD); एक VPS (24 घंटे चालू रहने वाला online computer, चुनने में हम मदद करते हैं); और cent account पर capital: V35 के लिए हर 0.01 lot पर ₹60,000, V37 के लिए ₹5,000। Cent account में balance US cents में दिखता है, ₹60,000 लगभग 68,000 USC और ₹5,000 लगभग 5,700 USC होता है।">Three things: an MT5 account with a broker that offers hedging, cent accounts and the market your bot trades (XAUUSD for V35, BTCUSD for V37); a VPS (an online computer that stays on 24 hours, we help you pick one); and capital on a cent account: ₹60,000 per 0.01 lot for V35, or ₹5,000 for V37. A cent account shows the balance in US cents, so ₹60,000 is about 68,000 USC and ₹5,000 about 5,700 USC.</div></details>
       <details class="rv"><summary data-hi="शुरुआत कैसे करें?">How do I get started?</summary><div class="a" data-hi="WhatsApp पर message कीजिए, हम 7 दिन का demo भेजेंगे। Demo account पर bot को trade करते देखिए। पसंद आए तो UPI, card या net banking से एक बार ₹12,000 दीजिए, और हम screen-share call पर आपके MT5 में bot लगवा देंगे।">Message us on WhatsApp and we send the 7-day demo. Watch it trade on a demo account. If you like it, pay ₹12,000 once by UPI, card or net banking, and we install it in your MT5 on a screen-share call.</div></details>
-      <details class="rv"><summary data-hi="क्या V37 martingale या DCA bot है?">Is V37 a martingale or DCA bot?</summary><div class="a" data-hi="V37 हर loss के बाद lot double करने जैसा fixed rule नहीं चलाता; lot size और entries की दूरी market volatility के हिसाब से तय होती है। फिर भी price उल्टा जाने पर ये entries जोड़ता है और वो entries बड़ी हो सकती हैं, इसलिए तेज़ एकतरफ़ा move में बड़े loss का ख़तरा बना रहता है।">V37 doesn't follow a fixed rule like doubling the lot after every loss; lot size and spacing follow market volatility. It still adds entries when price moves against it, and those entries can get large, so a strong one-way move can still cause a big loss.</div></details>
+      <details class="rv"><summary data-hi="&quot;Market regime&quot; क्या होता है?">What is a "market regime"?</summary><div class="a" data-hi="ये market का mood है: शांत या तेज़। V37 देखता है कि BTC पिछले दिन कितना हिला और उसे पिछले एक साल से मिलाता है। शांत दिन के बाद ये trade करता है; तेज़ दिन के बाद इंतज़ार करता है।">It's the market's mood: calm or wild. V37 looks at how far BTC moved the day before and compares it with the past year. After a calm day it trades; after a wild day it waits.</div></details>
+      <details class="rv"><summary data-hi="क्या V37 martingale या DCA bot है?">Is V37 a martingale or DCA bot?</summary><div class="a" data-hi="V37 भी price उल्टा जाने पर entries जोड़ता है, जैसे averaging bots करते हैं। फ़र्क ये है कि ये सिर्फ़ शांत दिनों में शुरू करता है और हर set पर stop है: price पहली entry से 1.5% उल्टा गया तो set बंद। फिर भी इसमें loss हो सकता है; 2026 के test में 11 में से 3 महीने loss में रहे।">V37 does add entries when price moves against it, the way averaging bots do. The difference is that it only starts on calm days and every set of trades has a stop: if price goes 1.5% against the first entry, the set is closed. It can still lose money; 3 of the 11 months in the 2026 test ended in a loss.</div></details>
       <details class="rv"><summary data-hi="क्या मुझे trading आनी चाहिए?">Do I need to know trading?</summary><div class="a" data-hi="नहीं। Trades bot खुद लगाता और संभालता है, और MT5 पर लगाना हम call पर करवा देते हैं। लेकिन risk समझना ज़रूरी है, इसलिए खरीदने से पहले ऊपर &quot;पूरी सच्चाई&quot; वाला हिस्सा ज़रूर पढ़िए।">No. The bot places and manages the trades, and we add it to your MT5 with you on a call. You do need to understand the risk, so read "The full picture" above before you buy.</div></details>
       <details class="rv"><summary data-hi="कौन से brokers पर चलेगा?">Which brokers does it work with?</summary><div class="a" data-hi="कोई भी MT5 broker जिसमें hedging account, cent account और आपके bot का symbol हो (V35 के लिए XAUUSD, V37 के लिए BTCUSD)। हमारे अपने tests Exness पर हैं। हम किसी broker से जुड़े नहीं हैं और कोई commission नहीं लेते।">Any MT5 broker that offers hedging accounts, cent accounts and the symbol your bot trades (XAUUSD for V35, BTCUSD for V37). Our own tests run on Exness. We are not tied to any broker and take no commission from one.</div></details>
-      <details class="rv"><summary data-hi="क्या ये पक्की कमाई है?">Is the income guaranteed?</summary><div class="a" data-hi="नहीं। कोई भी trading bot पक्की कमाई नहीं दे सकता। हमारे tests में ज़्यादातर समय profit रहा, लेकिन एक बहुत तेज़ दिन account खत्म कर सकता है। हमारे tests में ये V35 के साथ 5 अगस्त 2026 को और V37 के साथ 28 जनवरी 2026 को हुआ।">No. No trading bot can guarantee income. Our tests were profitable most of the time, but one very strong day can wipe the account. In our tests that happened to V35 on 5 August 2026 and to V37 on 28 January 2026.</div></details>
+      <details class="rv"><summary data-hi="क्या ये पक्की कमाई है?">Is the income guaranteed?</summary><div class="a" data-hi="नहीं। कोई भी trading bot पक्की कमाई नहीं दे सकता। हमारे tests में V35 का पूरा deposit एक बहुत तेज़ दिन (5 अगस्त 2026) में चला गया, और V37 के 11 में से 3 महीने loss में रहे।">No. No trading bot can guarantee income. In our tests V35 lost its whole deposit on one very strong day (5 August 2026), and V37 had 3 losing months out of 11.</div></details>
       <details class="rv"><summary data-hi="क्या ये laptop या mobile पर चलेगा?">Will it run on my laptop or phone?</summary><div class="a" data-hi="Mobile पर bot नहीं चलते, लेकिन MT5 app पर trades देख सकते हैं। Laptop पर चलेगा, पर 24 घंटे चालू रखना होगा, इसलिए VPS बेहतर है।">Bots don't run on phones, but you can watch trades in the MT5 app. It runs on a laptop that stays on 24 hours, but a VPS is better.</div></details>
       <details class="rv"><summary data-hi="Refund कैसे मिलेगा?">How does the refund work?</summary><div class="a" data-hi="Payment के 2 trading days (सोमवार से शुक्रवार) के अंदर WhatsApp या email कीजिए। पैसा उसी तरीके से वापस आता है जिससे payment किया था, आमतौर पर 5–7 working days में।">Message us on WhatsApp or email within 2 trading days (Monday to Friday) of payment. The money goes back the way you paid, usually in 5–7 working days.</div></details>
       <details class="rv"><summary data-hi="क्या आप मेरा account चलाएँगे या पैसा लेंगे?">Will you manage my account or hold my money?</summary><div class="a" data-hi="नहीं। हम सिर्फ़ software बेचते हैं। पैसा आपके broker account में रहता है, control आपके पास।">No. We only sell software. Your money stays in your broker account and you stay in control.</div></details>
@@ -889,62 +888,93 @@ footer .wrap{display:grid;gap:16px}
     path.getBoundingClientRect(); path.style.transition = "stroke-dashoffset 2.2s cubic-bezier(.3,.7,.2,1)"; path.style.strokeDashoffset = 0;
   }
 
-  /* ---------- V37: MT5 strategy tester, real ticks. XAUUSD, 14–31 Aug 2026, shown for a ₹5,000 cent account ---------- */
-  var BAL = [[0,5000],[2,5000],[4,5080],[6,5294],[8,5312],[10,5332],[12,5344],[14,5478],[16,6488],[18,6820],[20,6876],[22,6876],[24,6876],[26,6876],[28,6876],[30,6876],[32,6876],[34,6876],[36,6876],[38,6876],[40,6876],[42,6876],[44,6876],[46,6876],[48,6876],[50,6876],[52,6876],[54,6876],[56,6876],[58,6876],[60,6876],[62,6876],[64,6876],[66,6876],[68,6876],[70,6876],[72,6954],[74,6982],[76,6984],[78,7170],[80,7186],[82,7399],[84,7447],[86,7583],[88,8799],[90,9660],[92,11817],[94,11817],[96,11889],[98,11890],[100,11915],[102,12043],[104,12127],[106,12512],[108,12697],[110,12853],[112,13061],[114,13074],[116,13092],[118,13108],[120,13111],[122,13249],[124,13296],[126,18019],[128,18200],[130,18244],[132,18304],[134,18504],[136,18978],[138,19022],[140,19520],[142,19532],[144,19525],[146,19477],[148,19753],[150,19788],[152,20034],[154,20140],[156,20244],[158,21964],[160,22161],[162,22250],[164,22377],[166,22377],[168,22428],[170,22464],[172,22638],[174,22955],[176,22975],[178,24531],[180,24611],[182,27829],[184,28082],[186,29744],[188,29793],[190,29793],[192,29793],[194,29793],[196,29793],[198,29793],[200,29793],[202,29793],[204,29793],[206,29793],[208,29793],[210,29793],[212,29793],[214,29793],[216,29793],[218,29793],[220,29793],[222,29793],[224,29793],[226,29793],[228,29793],[230,29793],[232,29793],[234,29793],[236,29793],[238,29793],[240,29807],[242,36383],[244,36951],[246,37080],[248,38185],[250,39818],[252,40843],[254,41001],[256,52075],[258,52245],[260,62868],[262,62877],[264,62925],[266,62928],[268,65647],[270,65855],[272,69841],[274,70648],[276,70715],[278,71007],[280,72628],[282,72740],[284,72769],[286,72771],[288,75216],[290,75714],[292,75976],[294,76018],[296,76151],[298,76208],[300,76212],[302,76509],[304,78440],[306,78565],[308,78571],[310,78577],[312,78660],[314,78662],[316,78798],[318,79486],[320,79560],[322,79716],[324,79895],[326,80314],[328,81560],[330,81569],[332,81677],[334,81677],[336,81724],[338,81795],[340,81908],[342,81921],[344,82211],[346,82352],[348,82402],[350,82976],[352,94110],[354,94628],[356,94745],[358,94745],[360,94745],[362,94745],[364,94745],[366,94745],[368,94745],[370,94745],[372,94745],[374,94745],[376,94745],[378,94745],[380,94745],[382,94745],[384,94745],[386,94745],[388,94745],[390,94745],[392,94745],[394,94745],[396,94745],[398,94745],[400,94745],[402,94745],[404,94745],[406,94745],[407.82,94785],[407.99,71291]];   // [hours since 14 Aug 00:00 server time, balance after closed trades], every 2 h + the peak + the end
-  var START = 5000, T0 = Date.UTC(2026, 7, 14), HOURS = BAL[BAL.length-1][0];
-  var DOUBLE_H = 86;   // balance first closed above 2× the start on 17 Aug at 14:00 = 3.6 days in
-  function two(v){ return ("0" + v).slice(-2); }
-  function when(h){ var d = new Date(T0 + Math.round(h * 60) * 60000); return d.getUTCDate() + " " + MN[d.getUTCMonth()] + ", " + two(d.getUTCHours()) + ":" + two(d.getUTCMinutes()); }
-  function curve(x, y){ return BAL.map(function(r, i){ return (i ? "L" : "M") + x(r[0]).toFixed(1) + "," + y(r[1]).toFixed(1); }).join(" "); }
-  function txh(p, x, y, s, hi){ var t = txt(p, x, y, s, "lab", "end"); t.setAttribute("data-hi", hi); return t; }
+  /* ---------- V37 data: MT5 strategy tester, real ticks. BTCUSD, 1 Jan – 30 Nov 2026, 0.02 lot, shown for a ₹5,000 cent account ---------- */
+  var V_BAL = [5000,4811,4813,4836,4938,4968,4968,4968,4968,4968,4986,5250,5280,5280,5280,5280,5280,5028,5029,5029,5029,5029,5029,5029,5196,5250,5250,5250,5250,5250,5250,5250,5250,5250,5250,5250,5250,5250,5250,5250,5250,5250,5250,5250,5250,5271,5251,5251,5251,5251,5257,5244,5250,5158,5138,5138,5138,5138,5138,5138,5138,5138,5138,5138,5138,5138,5142,5122,5122,5122,5122,5102,5103,5117,5118,5118,5118,5118,5118,5118,5118,5118,5118,5118,4591,4621,4621,4600,4602,4602,4602,4602,4602,4613,4727,4728,4728,4728,4728,4728,4728,4811,4838,4838,4838,4838,4838,4838,4838,4838,4838,4838,4838,4838,4846,4690,4691,4691,4691,4691,4844,4873,4954,4688,5021,5021,5021,5021,5067,4668,4691,4691,4691,4691,4691,4691,4691,4691,4691,4691,4691,4691,4691,4691,4691,4546,4549,4549,4549,4549,4563,5113,5032,5032,5032,5032,5032,5032,5032,5032,5032,5032,5032,5032,5032,5032,5032,5032,5032,5032,5032,5156,5480,5481,5481,5481,5481,5481,5407,5410,5410,5410,5410,5410,5410,5475,5492,5492,5492,5492,5492,5492,5554,6016,6035,6035,6462,6516,6659,6714,6206,6226,6226,6362,6733,6733,6796,6813,6813,6813,6813,6813,6813,6878,7298,7298,7298,7298,7640,7690,7737,7795,7853,7853,7853,7853,7853,7882,7988,7989,7989,7989,7989,7989,7989,7989,7989,7989,7989,7989,7989,8116,8116,8116,8116,8116,8116,8116,8229,8463,8481,8481,8481,8481,8481,8653,8968,8968,8968,9401,10088,10090,10266,11700,11723,11723,11723,11723,11723,12188,12849,12910,12910,12910,12910,12910,13111,13111,13111,13111,13111,13111,13111,13288,13301,13301,13301,13301,13301,13301,13495,13495,13495,13495,13495,13495,13495,13495,13495,13495,13495,13495,13495,13495,13791,14088,14090,14090,14090,14090,14090,14532,14533,14533,14533,14533,14533,14533,14533,14533,14533,14533,14533,14533,14533,14533,14533,14533,14533,14533,14533,14533,14922,14935];   // balance after closed trades at the end of each day, from 1 Jan 2026
+  var V_MONTHS = [["Jan", 250], ["Feb", -112], ["Mar", -536], ["Apr", 89], ["May", -128], ["Jun", 846], ["Jul", 1403], ["Aug", 1303], ["Sep", 4793], ["Oct", 586], ["Nov", 1439]];
+  var V_TRADED = [1,3,4,5,10,11,12,17,24,25,45,50,51,52,53,66,71,73,84,85,87,93,94,101,102,114,115,120,121,122,123,124,128,129,130,145,150,151,152,171,172,178,185,186,192,193,194,196,197,198,199,200,201,203,204,206,207,213,214,218,219,220,221,222,227,228,241,248,249,250,255,256,259,260,262,263,264,269,270,271,276,283,284,290,304,305,311,332,333];   // days (0 = 1 Jan) on which the bot placed trades
+  var V_START = 5000, V_T0 = Date.UTC(2026, 0, 1), V_DIM = [31,28,31,30,31,30,31,31,30,31,30];
+  function vdate(i){ var d = new Date(V_T0 + i * 86400000); return d.getUTCDate() + " " + MN[d.getUTCMonth()] + " 2026"; }
+  function vcurve(x, y){ return V_BAL.map(function(v, i){ return (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); }).join(" "); }
 
   /* hero sparkline (V37 run) */
   (function(){
-    var box = document.getElementById("spark"), W = 520, H = 150, n = BAL.length;
-    var svg = el("svg", {viewBox:"0 0 "+W+" "+H, role:"img", "aria-label":"V37 balance line from ₹5,000 up to a peak of ₹94,785, then down to ₹71,291 at the end of the 17-day backtest"}, box); var G = defs(svg);
-    var hi = 100000, x = function(h){ return W * h / HOURS; }, y = function(v){ return 6 + (H-12) * (hi - v) / hi; };
-    var d = curve(x, y);
+    var box = document.getElementById("spark"), W = 520, H = 150, n = V_BAL.length;
+    var svg = el("svg", {viewBox:"0 0 "+W+" "+H, role:"img", "aria-label":"V37 balance line: flat near ₹5,000 until June, then rising to ₹14,935 by the end of November 2026"}, box); var G = defs(svg);
+    var lo = 2500, hi = 16000, x = function(i){ return W * i / (n-1); }, y = function(v){ return 6 + (H-12) * (hi - v) / (hi - lo); };
+    var d = vcurve(x, y);
     el("path", {d:d + " L" + W + "," + H + " L0," + H + " Z", fill:G.area}, svg);
     var p = el("path", {d:d, fill:"none", stroke:G.line, "stroke-width":2.4, "stroke-linejoin":"round"}, svg);
-    el("circle", {cx:x(HOURS), cy:y(BAL[n-1][1]), r:5, fill:"#FFE7AE", stroke:"#07080C", "stroke-width":2}, svg);
+    el("circle", {cx:x(n-1), cy:y(V_BAL[n-1]), r:5, fill:"#FFE7AE", stroke:"#07080C", "stroke-width":2}, svg);
     setTimeout(function(){ drawIn(p); }, 350);
   })();
 
-  /* V37 balance curve */
+  /* V37 balance, day by day */
   var v37Path;
   (function(){
     var box = document.getElementById("v37Chart"), tip = document.getElementById("v37Tip");
-    var W = 680, H = 420, L = 56, R = 14, T = 14, B = 28, n = BAL.length;
-    var svg = el("svg", {viewBox:"0 0 "+W+" "+H, role:"img", "aria-label":"V37 account balance in the 14 to 31 August 2026 backtest, shown for a ₹5,000 cent account: starts at ₹5,000, passes ₹10,000 after 3.6 days, peaks at ₹94,785 and ends at ₹71,291 once the losing trades still open at the end of the test are closed"});
+    var W = 680, H = 300, L = 56, R = 14, T = 14, B = 28, n = V_BAL.length;
+    var svg = el("svg", {viewBox:"0 0 "+W+" "+H, role:"img", "aria-label":"V37 account balance each day from 1 January to 30 November 2026, shown for a ₹5,000 cent account: it stays close to ₹5,000 until June, dips to about ₹4,550 in spring, then climbs to ₹14,935"});
     box.insertBefore(svg, tip); var G = defs(svg);
-    var hi = 105000;
-    var x = function(h){ return L + (W-L-R) * h / HOURS; }, y = function(v){ return T + (H-T-B) * (hi - v) / hi; };
-    [0, 25000, 50000, 75000, 100000].forEach(function(v){ el("line", {x1:L, x2:W-R, y1:y(v), y2:y(v), "class":"grid"}, svg); txt(svg, L-10, y(v)+4, v ? "₹" + (v/1000) + "k" : "₹0", "tick", "end"); });
-    [0, 3, 6, 9, 12, 15].forEach(function(dd){ txt(svg, x(dd*24), H-6, (14+dd) + " Aug", "tick", dd ? "middle" : "start"); });
-    el("line", {x1:L, x2:W-R, y1:y(2*START), y2:y(2*START), "class":"ref"}, svg);
-    var d = curve(x, y);
-    el("path", {d:d + " L" + x(HOURS) + "," + y(0) + " L" + x(0) + "," + y(0) + " Z", fill:G.area}, svg);
+    var hi = 16000;
+    var x = function(i){ return L + (W-L-R) * i / (n-1); }, y = function(v){ return T + (H-T-B) * (hi - v) / hi; };
+    [0, 5000, 10000, 15000].forEach(function(v){ el("line", {x1:L, x2:W-R, y1:y(v), y2:y(v), "class": v === V_START ? "ref" : "grid"}, svg); txt(svg, L-10, y(v)+4, v ? "₹" + (v/1000) + "k" : "₹0", "tick", "end"); });
+    var day = 0;
+    V_DIM.forEach(function(len, m){ txt(svg, x(day + len/2), H-6, MN[m], "tick", "middle"); day += len; });
+    var d = vcurve(x, y);
+    el("path", {d:d + " L" + x(n-1) + "," + y(0) + " L" + x(0) + "," + y(0) + " Z", fill:G.area}, svg);
     v37Path = el("path", {d:d, "class":"line", style:"stroke:"+G.line}, svg);
-    var pk = BAL[n-2], last = BAL[n-1];
-    el("circle", {cx:x(DOUBLE_H), cy:y(2*START), r:5, "class":"dot"}, svg);
-    txh(svg, x(DOUBLE_H)-9, y(2*START)-12, "2× in 3.6 days", "3.6 दिन में 2×");
-    el("circle", {cx:x(last[0]), cy:y(last[1]), r:5, "class":"dot"}, svg);
-    txh(svg, x(pk[0])-9, y(pk[1])-9, "peak " + rs(pk[1]), "सबसे ऊपर " + rs(pk[1]));
-    txh(svg, x(last[0])-11, y(last[1])+4, "end " + rs(last[1]), "अंत में " + rs(last[1]));
+    el("circle", {cx:x(n-1), cy:y(V_BAL[n-1]), r:5, "class":"dot"}, svg);
+    var sl = txt(svg, W-R-6, y(V_START)-8, "₹5,000 start", "lab", "end"); sl.setAttribute("data-hi", "₹5,000 से शुरू");
     var cross = el("line", {y1:T, y2:H-B, "class":"cross", opacity:0}, svg), dot = el("circle", {r:4.5, "class":"dot", opacity:0}, svg);
     var hit = el("rect", {x:L, y:T, width:W-L-R, height:H-T-B, fill:"transparent"}, svg);
     function move(ev){
       var rc = svg.getBoundingClientRect(), px = (ev.clientX - rc.left) * W / rc.width;
-      var h = (px - L) / (W-L-R) * HOURS, i = 0;
-      BAL.forEach(function(r, k){ if (Math.abs(r[0] - h) < Math.abs(BAL[i][0] - h)) i = k; });
-      var r = BAL[i];
-      cross.setAttribute("x1", x(r[0])); cross.setAttribute("x2", x(r[0])); cross.setAttribute("opacity", 1);
-      dot.setAttribute("cx", x(r[0])); dot.setAttribute("cy", y(r[1])); dot.setAttribute("opacity", 1);
-      tip.textContent = when(r[0]) + " · " + rs(r[1]);
-      tip.style.left = (x(r[0])/W*rc.width) + "px"; tip.style.top = (y(r[1])/H*rc.height) + "px"; tip.classList.add("on");
+      var i = Math.max(0, Math.min(n-1, Math.round((px - L) / (W-L-R) * (n-1))));
+      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("opacity", 1);
+      dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(V_BAL[i])); dot.setAttribute("opacity", 1);
+      tip.textContent = vdate(i) + " · " + rs(V_BAL[i]);
+      tip.style.left = (x(i)/W*rc.width) + "px"; tip.style.top = (y(V_BAL[i])/H*rc.height) + "px"; tip.classList.add("on");
     }
     hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
     hit.addEventListener("pointerleave", function(){ tip.classList.remove("on"); cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); });
+  })();
+
+  /* V37 profit or loss each month */
+  (function(){
+    var box = document.getElementById("v37MoChart"), tip = document.getElementById("v37MoTip");
+    var W = 420, H = 300, L = 54, R = 6, T = 22, B = 28, lo = -1000, hi = 5000;
+    var svg = el("svg", {viewBox:"0 0 "+W+" "+H, role:"img", "aria-label":"V37 profit or loss each month of 2026 in rupees: 8 months in profit and 3 in loss, from −₹536 in March to +₹4,793 in September"});
+    box.insertBefore(svg, tip); var G = defs(svg);
+    var y = function(v){ return T + (H-T-B) * (hi - v) / (hi - lo); };
+    [-1000, 0, 1000, 2000, 3000, 4000, 5000].forEach(function(v){ el("line", {x1:L, x2:W-R, y1:y(v), y2:y(v), "class": v ? "grid" : "zero"}, svg); txt(svg, L-10, y(v)+4, (v < 0 ? "−₹" : "₹") + Math.abs(v/1000) + "k", "tick", "end"); });
+    var slot = (W-L-R) / V_MONTHS.length, bw = Math.min(22, slot*.6);
+    V_MONTHS.forEach(function(m){
+      var i = V_MONTHS.indexOf(m), cx = L + slot*i + slot/2, x0 = cx - bw/2, up = m[1] >= 0;
+      var top = y(Math.max(m[1], 0)), h = Math.max(2, Math.abs(y(m[1]) - y(0)));
+      var p = el("rect", {x:x0, y:top, width:bw, height:h, rx:Math.min(4, h/2), tabindex:0}, svg);
+      if (up){ p.setAttribute("class", "bar"); p.style.fill = G.bar; } else p.setAttribute("class", "neg");
+      txt(svg, cx, H-6, m[0], "tick", "middle");
+      if (m[0] === "Sep") txt(svg, cx, top-8, "+₹4,793", "lab", "middle");
+      if (m[0] === "Mar") txt(svg, cx, top+h+15, "−₹536", "lab", "middle");
+      function show(){ var rc = svg.getBoundingClientRect(); tip.textContent = m[0] + " 2026 · " + (up ? "+" : "") + rs(m[1]); tip.style.left = (cx/W*rc.width)+"px"; tip.style.top = (top/H*rc.height)+"px"; tip.classList.add("on"); if (up) p.style.fill = "#FFE7AE"; }
+      function hide(){ tip.classList.remove("on"); if (up) p.style.fill = G.bar; }
+      p.addEventListener("pointerenter", show); p.addEventListener("focus", show); p.addEventListener("pointerdown", show);
+      p.addEventListener("pointerleave", hide); p.addEventListener("blur", hide);
+    });
+  })();
+
+  /* V37 days with trades: one row per month, one square per day */
+  (function(){
+    var box = document.getElementById("v37Days"), on = {}, day = 0, g = document.createElement("div");
+    V_TRADED.forEach(function(i){ on[i] = 1; });
+    g.className = "dg"; g.setAttribute("role", "img");
+    g.setAttribute("aria-label", "Calendar of 2026 from January to November, one square per day. V37 placed trades on 89 of the 334 days and stayed out on the other 245");
+    V_DIM.forEach(function(len, m){
+      var r = document.createElement("div"), lab = document.createElement("span"); r.className = "r"; lab.textContent = MN[m]; r.appendChild(lab);
+      for (var k = 0; k < len; k++, day++){ var c = document.createElement("i"); if (on[day]) c.className = "on"; r.appendChild(c); }
+      g.appendChild(r);
+    });
+    box.appendChild(g);
   })();
 
   /* ---------- V35 charts ---------- */

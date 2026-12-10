@@ -1,14 +1,17 @@
-/* Harxh's Bots. White paper, dark pine ink, drawn outlines. Pine green is the brand, yellow marks prices, WhatsApp green marks contact.
+/* RENOVAR TECH. Black, one blue horizon behind the first screen, thin white capitals, hairline outlines.
+   White is the main button, pale blue marks buying, WhatsApp green marks contact.
    Type is Anek (Ek Type), drawn as one family for Latin and Devanagari. */
 :root{
-  --paper:#fff; --mist:#EFF4F0; --ink:#10231C; --pine:#0E3528; --pine2:#164636;
-  --line:#10231C; --soft:#C5D1CA; --muted:#4A5C54; --dim:#5F7068;
-  --yellow:#FFD24A; --wa:#25D366; --green:#0B7048; --bad:#B23A22; --warn:#8A5A00;
-  --gold:#CF930C; --nas:#2E6BD6; --btc:#E2691A;
+  --paper:#000; --card:#05080C; --mist:#030508; --ink:#fff; --line:#3B4856; --soft:#1D2630; --muted:#B4C0CC; --dim:#8E9BA8;
+  --bar:#000; --hair:#1F2933; --solid:#fff; --solid-h:#D9E8F7; --solid-t:#000; --ghost:#8E9BA8;
+  --pine:#10202F; --pine2:#19304A; --on:#fff; --on2:#B9C8D6; --onp:#fff;
+  --yellow:#A9CFF5; --yellow2:#C6E0FA; --ony:#000; --hl:transparent;
+  --wa:#25D366; --green:#8FC3F7; --bad:#FF9B86; --warn:#FFC98A; --focus:#8FC3F7;
+  --note:#0B1219; --hover:#0B1118; --grid:#1A222B; --zero:#55626F; --band:#22415F; --alone:#67737F;
+  --glow:#8FC3F7 0,#2F6299 28%,#0C1F33 62%,#05080C; --glow2:#6FA8DE 0,#1D4670 30%,#071320 62%,#05080C;
   --f:"Anek Latin","Anek Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --gut:max(20px,env(safe-area-inset-left,0px)); --r:8px;
-  --card:#fff; --on:#fff; --on2:#D5E4DC; --ony:#10231C; --yellow2:#FFDD74; --note:#FFF6DA; --hl:#FFD24A; --hover:#F7FAF8; --grid:#DCE4DF; --zero:#8FA097; --band:#CFE3D8; --alone:#9FB0A7;
-  color-scheme:light;
+  --gut:max(20px,env(safe-area-inset-left,0px)); --r:3px;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -27,7 +30,7 @@ section.mist{background:var(--mist)}
 .head{display:grid;gap:12px;max-width:760px;margin-bottom:clamp(24px,3vw,38px)}
 .lede{color:var(--muted);font-size:1.12rem;max-width:62ch;text-wrap:pretty}
 .fine{color:var(--dim);font-size:.94rem;line-height:1.5;max-width:92ch}
-:focus-visible{outline:3px solid var(--nas);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:12px;top:8px;z-index:99;background:var(--card);padding:8px 14px;border:1.5px solid var(--line)}
 
@@ -49,14 +52,14 @@ section.mist{background:var(--mist)}
 .top{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1.5px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .strip{background:var(--pine);color:var(--on);font-size:1rem}
 .strip .wrap{display:flex;align-items:center;gap:8px 26px;min-height:38px}
-.strip b{color:var(--yellow);font-weight:700}
+.strip b{color:var(--onp);font-weight:700}
 .strip a{margin-left:auto;font-weight:600;text-decoration:none}
 .strip a:hover{text-decoration:underline}
-.strip .wrap>span+span{padding-left:26px;border-left:1px solid rgba(255,255,255,.35)}
+.strip .wrap>span+span{padding-left:26px;border-left:1px solid var(--line)}
 .strip a{display:inline-flex;gap:7px;align-items:center}
 .strip a svg{width:17px;height:17px}
 .nav{display:flex;align-items:center;gap:22px;min-height:66px}
-.brand{font-weight:700;font-size:1.36rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.brand{font-weight:700;font-size:1.3rem;letter-spacing:.015em;text-decoration:none;white-space:nowrap}
 .links{display:flex;gap:22px;margin-inline:auto}
 .links a{text-decoration:none;font-size:1.04rem;font-weight:500;padding:8px 0}
 .links a:hover,.links a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
@@ -90,6 +93,7 @@ section.mist{background:var(--mist)}
 .cell .ys{grid-column:1/-1;display:flex;gap:18px;margin-top:8px;font-size:1rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .cell .ys b{color:var(--ink);font-weight:600}
 .board .bf{grid-column:1/-1;background:var(--mist);padding:10px 18px 9px;font-size:.98rem;line-height:1.35;color:var(--muted)}
+.board .bf b,.head .lede b{color:var(--ink);font-weight:600}
 @media (max-width:980px){ .hero .wrap{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:560px){
   .hero .btn{flex:1 1 calc(50% - 5px);padding-inline:6px} .hero .btn:first-child{flex-basis:100%}
@@ -100,14 +104,14 @@ section.mist{background:var(--mist)}
 /* the offer: four joined boxes */
 .offer{background:var(--pine);color:var(--on);border-bottom:1.5px solid var(--line)}
 .offer .wrap{padding-block:clamp(22px,2.6vw,34px)}
-.off{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid rgba(255,255,255,.55);border-radius:var(--r)}
+.off{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--line);border-radius:var(--r)}
 .off>div{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px}
-.off>div+div{border-left:1.5px solid rgba(255,255,255,.55)}
+.off>div+div{border-left:1.5px solid var(--line)}
 .off .k{font-size:1.06rem;font-weight:500}
 .off .v{font-size:clamp(2.2rem,3.4vw,3rem);line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--yellow)}
 .off p{font-size:1rem;color:var(--on2);line-height:1.4}
 .off a{margin-top:auto;padding-top:10px;font-weight:600;text-underline-offset:4px}
-@media (max-width:900px){ .off{grid-template-columns:1fr 1fr} .off>div:nth-child(3){border-left:0} .off>div:nth-child(n+3){border-top:1.5px solid rgba(255,255,255,.55)} .off>div{padding:16px} }
+@media (max-width:900px){ .off{grid-template-columns:1fr 1fr} .off>div:nth-child(3){border-left:0} .off>div:nth-child(n+3){border-top:1.5px solid var(--line)} .off>div{padding:16px} }
 
 /* repeated buy / try / contact box */
 .act{margin-top:clamp(26px,3vw,40px);border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 30px}
@@ -120,9 +124,6 @@ section.mist{background:var(--mist)}
 .bots{border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
 .row{display:grid;grid-template-columns:minmax(180px,1.9fr) 112px .75fr .85fr .9fr 1.15fr 126px 34px;gap:16px;align-items:center}
 .cols{padding:13px 22px 10px;background:var(--mist);border-bottom:1.5px solid var(--line);color:var(--muted);font-size:1rem;font-weight:500}
-.mode{margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.mode p{color:var(--muted);font-size:1.02rem;line-height:1.35;flex:1 1 300px}
-.asrun{color:var(--muted);font-size:1.02rem;margin-bottom:-12px}
 .bot+.bot{border-top:1.5px solid var(--line)}
 .bot summary{list-style:none;cursor:pointer;padding:17px 22px}
 .bot summary::-webkit-details-marker{display:none}
@@ -173,7 +174,7 @@ section.mist{background:var(--mist)}
 .paper img{width:100%}
 .cap{color:var(--dim);font-size:.98rem;margin-top:9px}
 dialog.zoom{border:1.5px solid var(--line);padding:0;background:#fff;border-radius:var(--r);width:min(96vw,1500px);max-width:none;max-height:94vh;overflow:auto}
-dialog.zoom::backdrop{background:rgba(16,35,28,.8)}
+dialog.zoom::backdrop{background:rgba(0,0,0,.82)}
 dialog.zoom img{width:100%;min-width:760px;padding:20px}
 dialog.zoom button{position:sticky;top:10px;left:calc(100% - 100px);margin:10px 10px 0;z-index:2;border:0;border-radius:var(--r);background:var(--pine);color:var(--on);font:600 1rem var(--f);min-height:42px;padding:2px 18px 0;cursor:pointer}
 
@@ -267,6 +268,7 @@ dialog.zoom button{position:sticky;top:10px;left:calc(100% - 100px);margin:10px 
 .avatar,.avatar-ph{width:126px;height:126px;border-radius:var(--r);object-fit:cover;border:1.5px solid var(--line)}
 .avatar-ph{display:grid;place-items:center;background:var(--yellow);color:var(--ony);font:700 3.2rem/1 var(--f);padding-top:8px}
 .about .label{color:var(--muted)}
+.about .role{display:block;font-weight:600;font-size:1.12rem}
 .about h2{font-size:clamp(1.5rem,2.6vw,2rem)}
 .contact{display:grid;gap:2px;margin-top:4px}
 .contact b{font-weight:600}
@@ -329,3 +331,35 @@ footer p{max-width:112ch;line-height:1.45}
 .qa details[open] summary svg{transform:rotate(180deg)}
 .qa .a{padding:0 22px 18px;color:var(--muted);max-width:78ch}
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} html{scroll-behavior:auto} }
+
+
+/* ---------- the look: black, horizon, thin capitals ---------- */
+:root :is(h1,h2){font-weight:250;text-transform:uppercase;letter-spacing:-.012em;line-height:1.1}
+:lang(hi) :is(h1,h2){font-weight:300;letter-spacing:0;line-height:1.3}
+:root .hero h1{font-size:clamp(2.35rem,4.5vw,4rem)}
+:root h2{font-size:clamp(1.75rem,3.1vw,2.6rem)}
+:root h3{font-weight:500}
+:root :is(.board,.bots,.desk,.pr,.act,.reads,.risk,.incl,.panel,.qa,.about,.comm,.facts,.know,.chart,.off,.seg,.pick button,.chev,.lang,.say-hi){border-width:1px}
+:root :is(section.s,.offer,.top,.page,.art){border-bottom:1px solid var(--hair)}
+.top{background:var(--bar)}
+.strip{background:var(--bar);color:var(--ink);border-bottom:1px solid var(--hair)}
+:root .brand{font-weight:400;letter-spacing:.14em;font-size:1.16rem}
+:root .mk i{display:none} :root .mk i.btc{display:block;width:4px;height:4px;border-radius:50%;margin:0;background:var(--dim)}
+:root .hero{position:relative;border:0;background:var(--paper) url(horizon.webp) 78% calc(100% + 48px)/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+.hero .wrap{padding-bottom:clamp(150px,17vw,250px)}
+:root .btn-a{background:transparent;color:var(--ink);border-color:var(--ghost)}
+:root :is(.hero,.nav,.mbar,.act,.pc.pack) .btn-a{background:var(--solid);color:var(--solid-t);border-color:var(--solid)}
+:root .btn-a:hover{background:var(--solid-h);color:#000}
+.btn-wa{border-color:var(--wa)} .btn-y{border-color:var(--yellow)}
+.board .bh,.board .bf{background:var(--card)}
+.offer{background:var(--paper);color:var(--ink)}
+:root :is(.tiles b){font-weight:250;letter-spacing:-.03em}
+:root :is(.off .v,.pc .amt,.say-hi .tel){font-weight:400;letter-spacing:-.03em;color:inherit}
+:root .pc.pack{color:var(--ink);background:radial-gradient(130% 80% at 60% 125%,var(--glow))}
+:root .five button{border:1px solid var(--ghost);color:var(--ink)} :root .five button[aria-pressed="true"]{background:var(--solid);color:var(--solid-t)}
+:root .say-hi{color:var(--ink);background:radial-gradient(90% 190% at 88% 170%,var(--glow2))}
+:root :is(.seg,.lang) button[aria-pressed="true"]{background:var(--solid);color:var(--solid-t)}
+:root .pick button[aria-pressed="true"] svg{color:var(--green)}
+.fab{border:0}
+@media(max-width:760px){:root .hero{background:var(--paper) url(horizon-m.webp) 70% 100%/cover no-repeat} :root .brand{font-size:1.02rem;letter-spacing:.1em} .hero .wrap{padding-bottom:190px}}

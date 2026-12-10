@@ -3,7 +3,7 @@
 //  details from here. Leave a value "" to hide that button.
 // ============================================================
 window.SITE = {
-  botName: "Harxh's Bots",
+  botName: "RENOVAR TECH",
   // WhatsApp number for chats: country code + number, digits only (e.g. "919876543210")
   whatsappNumber: "919767429262",
   // Phone number for the Call buttons, same format. Empty = use the WhatsApp number.

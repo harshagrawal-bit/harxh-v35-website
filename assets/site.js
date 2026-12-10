@@ -8,7 +8,7 @@
   /* links and contact details from config.js */
   var links = {
     demo: HX.wa("Hi, I want the 7-day free demo. Bot: "),
-    chat: HX.wa("Hi, I have a question about Harxh's Bots."),
+    chat: HX.wa("Hi, I have a question about RENOVAR TECH bots."),
     call: S.phone || S.whatsappNumber ? "tel:+" + (S.phone || S.whatsappNumber) : "",
     telegram: S.telegram || "", community: S.whatsappCommunity || "", tracking: S.liveTracking || ""
   };

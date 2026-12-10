@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FAQ · Harxh's Bots</title>
+<title>FAQ · RENOVAR TECH</title>
 <meta name="description" content="Why small drawdowns matter, how to combine trading bots into a market-neutral portfolio, and answers to common questions.">
-<meta name="theme-color" content="#0E3528">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700&family=Anek+Latin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@200..700&family=Anek+Latin:wght@200..700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -21,7 +21,7 @@
     <a data-link="call" href="#" data-hide-empty aria-label="Call us"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l1.6 4.6-2.3 1.6a12 12 0 0 0 5.5 5.5l1.6-2.3L20 15v4a1.6 1.6 0 0 1-1.7 1.6C10.600 20 4 13.400 3.400 5.700A1.600 1.600 0 0 1 5 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-site="whatsappPretty">+91 97674 29262</span></a>
   </div></div>
   <div class="wrap nav">
-    <a class="brand" href="index.html">Harxh's Bots</a>
+    <a class="brand" href="index.html">RENOVAR TECH</a>
     <nav class="links" aria-label="Sections">
       <a href="index.html#results" data-hi="रिज़ल्ट">Results</a>
       <a href="index.html#portfolio" data-hi="Portfolio">Portfolio</a>
@@ -102,7 +102,7 @@
       <a href="policies.html#risk">Risk disclosure</a>
       <a href="policies.html#contact" data-hi="संपर्क">Contact</a>
     </div>
-    <p data-hi="Harxh's Bots, MetaTrader 5 के लिए software हैं। ये investment advice, portfolio management या signal service नहीं हैं। Leverage के साथ gold, Nasdaq और Bitcoin की trading में पूरा पैसा खोने का ख़तरा है। Backtest और पुराने रिज़ल्ट आगे के returns की guarantee नहीं हैं। सभी रिज़ल्ट backtest के हैं जब तक अलग से न लिखा हो।">Harxh's Bots are software for MetaTrader 5. They are not investment advice, portfolio management or a signal service. Trading gold, the Nasdaq and Bitcoin with leverage carries a risk of losing all your money. Backtests and past results do not guarantee future returns. All results are backtests unless stated otherwise.</p>
+    <p data-hi="RENOVAR TECH के bots MetaTrader 5 के लिए software हैं। ये investment advice, portfolio management या signal service नहीं हैं। Leverage के साथ gold, Nasdaq और Bitcoin की trading में पूरा पैसा खोने का ख़तरा है। Backtest और पुराने रिज़ल्ट आगे के returns की guarantee नहीं हैं। सभी रिज़ल्ट backtest के हैं जब तक अलग से न लिखा हो।">RENOVAR TECH bots are software for MetaTrader 5. They are not investment advice, portfolio management or a signal service. Trading gold, the Nasdaq and Bitcoin with leverage carries a risk of losing all your money. Backtests and past results do not guarantee future returns. All results are backtests unless stated otherwise.</p>
     <p>© 2026 <span data-site="ownerName">Harsh Agrawal</span><span data-wrap="gstin"> · GSTIN <span data-site="gstin"></span></span></p>
   </div>
 </footer>
@@ -126,7 +126,7 @@
     var d = +s.value, a = [], i; for (i = 0; i <= 80; i++) a.push(need(i));
     $("fall").textContent = d + "%"; $("need").textContent = Math.round(need(d)) + "%";
     var hi = HX.lang === "hi", p = HX.plot($("climb"), {h:270, aria:"The gain needed to recover rises faster and faster as the fall gets bigger", series:[{v:a, c:"var(--ink)", w:2, o:.45}], xt:[[0,"0%"],[20,"20%"],[40, hi ? "40% गिरावट" : "40% fall"],[60,"60%"],[80,"80%"]], fmt:function(v){ return Math.round(v) + "%"; }});
-    if (p) HX.el("circle", {cx:p.x(d), cy:p.y(need(d)), r:7, fill:"var(--green)", stroke:"#fff", "stroke-width":3}, p.svg);
+    if (p) HX.el("circle", {cx:p.x(d), cy:p.y(need(d)), r:7, fill:"var(--green)", stroke:"var(--card)", "stroke-width":3}, p.svg);
   }
   function mix(){
     var x = HX.mix(HX.keys), c = HX.cum(x), n = c.length; $("mixdd").textContent = (HX.dd(x) * 100).toFixed(1) + "%";

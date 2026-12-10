@@ -1,17 +1,28 @@
 /* RENOVAR TECH. Black, one blue horizon behind the first screen, thin white capitals, hairline outlines.
    White is the main button, pale blue marks buying, WhatsApp green marks contact.
-   Type is Anek (Ek Type), drawn as one family for Latin and Devanagari. */
+   Type is Anek Latin (Ek Type). */
 :root{
   --paper:#000; --card:#05080C; --mist:#030508; --ink:#fff; --line:#3B4856; --soft:#1D2630; --muted:#B4C0CC; --dim:#8E9BA8;
-  --bar:#000; --hair:#1F2933; --solid:#fff; --solid-h:#D9E8F7; --solid-t:#000; --ghost:#8E9BA8;
+  --bar:#000; --hair:#1F2933; --solid:#fff; --solid-h:#D9E8F7; --solid-t:#000; --solid-ht:#000; --ghost:#8E9BA8;
   --pine:#10202F; --pine2:#19304A; --on:#fff; --on2:#B9C8D6; --onp:#fff;
   --yellow:#A9CFF5; --yellow2:#C6E0FA; --ony:#000; --hl:transparent;
   --wa:#25D366; --green:#8FC3F7; --bad:#FF9B86; --warn:#FFC98A; --focus:#8FC3F7;
   --note:#0B1219; --hover:#0B1118; --grid:#1A222B; --zero:#55626F; --band:#22415F; --alone:#67737F;
   --glow:#8FC3F7 0,#2F6299 28%,#0C1F33 62%,#05080C; --glow2:#6FA8DE 0,#1D4670 30%,#071320 62%,#05080C;
-  --f:"Anek Latin","Anek Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f:"Anek Latin",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gut:max(20px,env(safe-area-inset-left,0px)); --r:3px;
   color-scheme:dark;
+}
+/* the light version: the same horizon by day */
+:root[data-theme="light"]{
+  --paper:#fff; --card:#fff; --mist:#F3F8FD; --ink:#06121F; --line:#9DB1C6; --soft:#D9E4EF; --muted:#41536A; --dim:#5A6B7F;
+  --bar:#fff; --hair:#D3E0EC; --solid:#06121F; --solid-h:#1D3A5C; --solid-t:#fff; --solid-ht:#fff; --ghost:#6B7F95;
+  --pine:#DCECFB; --pine2:#C6E0FA; --on:#06121F; --on2:#41536A; --onp:#06121F;
+  --yellow:#1565C8; --yellow2:#0F54AB; --ony:#fff;
+  --green:#1565C8; --bad:#B23A22; --warn:#8A5A00; --focus:#1565C8;
+  --note:#F0F6FC; --hover:#F3F8FD; --grid:#E1EAF2; --zero:#8EA0B4; --band:#CFE2F6; --alone:#9BAABB;
+  --glow:#6FB0F2 0,#B4D8F8 30%,#E6F2FD 64%,#fff; --glow2:#6FB0F2 0,#B4D8F8 32%,#E6F2FD 66%,#F3F8FD;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -21,7 +32,6 @@ img{max-width:100%;display:block;height:auto}
 a{color:inherit}
 p{margin:0}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.018em;line-height:1.08;text-wrap:balance}
-:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{letter-spacing:0;line-height:1.25}
 h2{font-size:clamp(1.95rem,3.6vw,2.9rem)}
 h3{font-size:1.35rem;font-weight:600;line-height:1.2}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gut)}
@@ -63,12 +73,9 @@ section.mist{background:var(--mist)}
 .links{display:flex;gap:22px;margin-inline:auto}
 .links a{text-decoration:none;font-size:1.04rem;font-weight:500;padding:8px 0}
 .links a:hover,.links a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.lang{display:inline-flex;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden}
-.lang button{border:0;background:var(--card);color:var(--ink);font:500 .95rem/1 var(--f);min-height:40px;padding:2px 11px 0;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--pine);color:var(--on)}
 .nav .btn{min-height:43px;padding:2px 15px 0;font-size:1rem}
 .nav .cta{display:flex;gap:8px}
-@media (max-width:1080px){ .links{display:none} .lang{margin-left:auto} }
+@media (max-width:1080px){ .links{display:none} .theme{margin-left:auto} }
 @media (max-width:760px){
   .nav .cta{display:none} .nav{min-height:56px}
   .strip a{display:none} .strip .wrap{justify-content:space-between;gap:8px;min-height:34px;font-size:.94rem} .strip .wrap>span+span{padding-left:0;border:0}
@@ -306,7 +313,6 @@ footer p{max-width:112ch;line-height:1.45}
 /* faq page */
 .page{padding-block:clamp(38px,5vw,68px);border-bottom:1.5px solid var(--line)}
 .page h1{font-size:clamp(2.5rem,5vw,4.1rem);letter-spacing:-.026em;line-height:1.03}
-:lang(hi) .page h1,:lang(hi) .hero h1{line-height:1.2}
 .art{border-bottom:1.5px solid var(--line)}
 .art:nth-of-type(even){background:var(--mist)}
 .art>.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(26px,4vw,64px);padding-block:clamp(48px,6vw,84px)}
@@ -335,11 +341,10 @@ footer p{max-width:112ch;line-height:1.45}
 
 /* ---------- the look: black, horizon, thin capitals ---------- */
 :root :is(h1,h2){font-weight:250;text-transform:uppercase;letter-spacing:-.012em;line-height:1.1}
-:lang(hi) :is(h1,h2){font-weight:300;letter-spacing:0;line-height:1.3}
 :root .hero h1{font-size:clamp(2.35rem,4.5vw,4rem)}
 :root h2{font-size:clamp(1.75rem,3.1vw,2.6rem)}
 :root h3{font-weight:500}
-:root :is(.board,.bots,.desk,.pr,.act,.reads,.risk,.incl,.panel,.qa,.about,.comm,.facts,.know,.chart,.off,.seg,.pick button,.chev,.lang,.say-hi){border-width:1px}
+:root :is(.board,.bots,.desk,.pr,.act,.reads,.risk,.incl,.panel,.qa,.about,.comm,.facts,.know,.chart,.off,.seg,.pick button,.chev,.say-hi){border-width:1px}
 :root :is(section.s,.offer,.top,.page,.art){border-bottom:1px solid var(--hair)}
 .top{background:var(--bar)}
 .strip{background:var(--bar);color:var(--ink);border-bottom:1px solid var(--hair)}
@@ -350,7 +355,7 @@ footer p{max-width:112ch;line-height:1.45}
 .hero .wrap{padding-bottom:clamp(150px,17vw,250px)}
 :root .btn-a{background:transparent;color:var(--ink);border-color:var(--ghost)}
 :root :is(.hero,.nav,.mbar,.act,.pc.pack) .btn-a{background:var(--solid);color:var(--solid-t);border-color:var(--solid)}
-:root .btn-a:hover{background:var(--solid-h);color:#000}
+:root .btn-a:hover{background:var(--solid-h);color:var(--solid-ht)}
 .btn-wa{border-color:var(--wa)} .btn-y{border-color:var(--yellow)}
 .board .bh,.board .bf{background:var(--card)}
 .offer{background:var(--paper);color:var(--ink)}
@@ -359,7 +364,19 @@ footer p{max-width:112ch;line-height:1.45}
 :root .pc.pack{color:var(--ink);background:radial-gradient(130% 80% at 60% 125%,var(--glow))}
 :root .five button{border:1px solid var(--ghost);color:var(--ink)} :root .five button[aria-pressed="true"]{background:var(--solid);color:var(--solid-t)}
 :root .say-hi{color:var(--ink);background:radial-gradient(90% 190% at 88% 170%,var(--glow2))}
-:root :is(.seg,.lang) button[aria-pressed="true"]{background:var(--solid);color:var(--solid-t)}
+:root .seg button[aria-pressed="true"]{background:var(--solid);color:var(--solid-t)}
 :root .pick button[aria-pressed="true"] svg{color:var(--green)}
 .fab{border:0}
-@media(max-width:760px){:root .hero{background:var(--paper) url(horizon-m.webp) 70% 100%/cover no-repeat} :root .brand{font-size:1.02rem;letter-spacing:.1em} .hero .wrap{padding-bottom:190px}}
+.theme{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.theme button{display:inline-flex;align-items:center;gap:7px;border:0;background:var(--card);color:var(--ink);font:500 .95rem/1 var(--f);min-height:41px;padding:2px 12px 0;cursor:pointer}
+.theme svg{width:17px;height:17px;margin-top:-2px}
+.theme button[aria-pressed="true"]{background:var(--solid);color:var(--solid-t)}
+.theme button[aria-pressed="false"]:hover{background:var(--hover)}
+.ld{display:block} .ll,[data-theme="light"] .ld{display:none} [data-theme="light"] .ll{display:block}
+.brand img{height:48px;width:auto;max-width:none}
+.flogo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-bottom:8px}
+.flogo img{height:64px;width:auto} .flogo span{font-size:.98rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+:root .avatar-ph{background:var(--card);padding:11px} .avatar-ph img{width:100%;height:100%}
+:root[data-theme="light"] .hero{background-image:url(horizon-light.webp)}
+:root[data-theme="light"] :is(h1,h2){font-weight:300}
+@media(max-width:760px){:root .hero{background:var(--paper) url(horizon-m.webp) 70% 100%/cover no-repeat} :root[data-theme="light"] .hero{background-image:url(horizon-light-m.webp)} .nav{gap:14px} .brand img{height:40px} .theme span{display:none} .theme button{padding:0 13px;min-height:40px} .theme svg{margin:0;width:18px;height:18px} :root .avatar-ph{padding:6px} :root .brand{font-size:1.02rem;letter-spacing:.1em} .hero .wrap{padding-bottom:190px}}

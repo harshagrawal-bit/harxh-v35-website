@@ -1,8 +1,7 @@
-/* Shared by the home page and the FAQ page: links, language, navigation, chart drawing. */
+/* Shared by the home page and the FAQ page: links, theme, chart drawing. */
 (function () {
-  var S = window.SITE || {}, HX = window.HX = { lang: "en" }, subs = [];
-  HX.t = function (o) { return o == null ? "" : typeof o === "string" ? o : (HX.lang === "hi" && o.hi) || o.en; };
-  HX.onLang = function (f) { subs.push(f); };
+  var S = window.SITE || {}, HX = window.HX = {}, subs = [];
+  HX.onDraw = function (f) { subs.push(f); };
   HX.wa = function (text) { return S.whatsappNumber ? "https://wa.me/" + S.whatsappNumber + "?text=" + encodeURIComponent(text) : ""; };
 
   /* links and contact details from config.js */
@@ -22,25 +21,21 @@
   document.querySelectorAll("[data-site]").forEach(function (e) { var v = vals[e.getAttribute("data-site")]; if (v) e.textContent = v; });
   document.querySelectorAll("[data-wrap]").forEach(function (e) { e.hidden = !vals[e.getAttribute("data-wrap")]; });
   document.querySelectorAll("img[data-avatar]").forEach(function (img) {
-    function ph() { var d = document.createElement("div"); d.className = "avatar-ph"; d.textContent = "H"; img.replaceWith(d); }
+    function ph() { var d = document.createElement("div"); d.className = "avatar-ph"; d.innerHTML = '<img class="ld" src="assets/mark-dark.svg" alt=""><img class="ll" src="assets/mark-light.svg" alt="">'; img.replaceWith(d); }
     if (img.complete && img.naturalWidth === 0) ph(); else img.addEventListener("error", ph);
   });
 
-  /* language */
-  HX.setLang = function (l) {
-    HX.lang = l === "hi" ? "hi" : "en"; document.documentElement.lang = HX.lang;
-    document.querySelectorAll("[data-hi]").forEach(function (e) {
-      if (!e.hasAttribute("data-en")) e.setAttribute("data-en", e.innerHTML);
-      e.innerHTML = HX.lang === "hi" ? e.getAttribute("data-hi") : e.getAttribute("data-en");
-    });
-    ["en", "hi"].forEach(function (k) { var b = document.getElementById("lang-" + k); if (b) b.setAttribute("aria-pressed", HX.lang === k); });
-    try { localStorage.setItem("lang", HX.lang); } catch (e) {}
-    subs.forEach(function (f) { f(); });
-  };
+  /* light or dark: dark unless the visitor picks light */
+  (function () {
+    var h = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), B = document.querySelectorAll(".theme button");
+    function show() { var l = h.getAttribute("data-theme") === "light"; if (m) m.content = l ? "#ffffff" : "#000000"; B.forEach(function (b) { b.setAttribute("aria-pressed", (b.getAttribute("data-set") === "light") === l); }); }
+    B.forEach(function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-set"); if (k === "light") h.setAttribute("data-theme", "light"); else h.removeAttribute("data-theme"); try { localStorage.setItem("theme", k); } catch (e) {} show(); }); });
+    show();
+  })();
+
+  /* draw the page, and again when the width changes */
   HX.start = function () {
-    ["en", "hi"].forEach(function (k) { var b = document.getElementById("lang-" + k); if (b) b.addEventListener("click", function () { HX.setLang(k); }); });
-    var l = "en"; try { l = localStorage.getItem("lang") || "en"; } catch (e) {}
-    HX.setLang(l);
+    subs.forEach(function (f) { f(); });
     var w = innerWidth, tm; addEventListener("resize", function () { if (innerWidth === w) return; w = innerWidth; clearTimeout(tm); tm = setTimeout(function () { subs.forEach(function (f) { f(); }); }, 180); });
   };
 
@@ -112,12 +107,12 @@
   };
   /* Monte Carlo fan: a year of simulated results */
   HX.fan = function (host, m, aria) {
-    var st = function (a) { return [0].concat(a); }, q = m.q.map(st), G = "var(--green)", hi = HX.lang === "hi";
+    var st = function (a) { return [0].concat(a); }, q = m.q.map(st), G = "var(--green)";
     HX.plot(host, {
       h: 250, aria: aria, bands: [[q[0], q[4], .12], [q[1], q[3], .14]],
       series: m.s.map(function (a) { return { v: st(a), c: "var(--ink)", w: 1, o: .16 }; }).concat([{ v: q[2], c: G, w: 2.4 }]), mark: q[2],
-      xt: [[0, hi ? "आज" : "Today"], [Math.round((q[0].length - 1) / 2), hi ? "6 महीने" : "6 months"], [q[0].length - 1, hi ? "1 साल" : "1 year"]],
-      tip: function (i) { return [(hi ? "हफ़्ता " : "Week ") + i + " · " + HX.pct(q[2][i]) + " (" + HX.pct(q[0][i]) + " … " + HX.pct(q[4][i]) + ")", q[2][i]]; }
+      xt: [[0, "Today"], [Math.round((q[0].length - 1) / 2), "6 months"], [q[0].length - 1, "1 year"]],
+      tip: function (i) { return ["Week " + i + " · " + HX.pct(q[2][i]) + " (" + HX.pct(q[0][i]) + " … " + HX.pct(q[4][i]) + ")", q[2][i]]; }
     });
   };
 })();

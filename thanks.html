@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Payment received · RENOVAR TECH</title>
 <meta name="robots" content="noindex, nofollow">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@200..700&family=Anek+Latin:wght@200..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@200..700&display=swap">
 <style>
 /* After-payment page. Razorpay redirects here. Same look as the main site, one job: get the buyer into the group and onto WhatsApp. */
 :root{
@@ -15,9 +19,12 @@
   --text:#fff; --muted:#B4C0CC; --dim:#8E9BA8;
   --gold1:#A9CFF5; --gold2:#8FC3F7; --gold3:#A9CFF5; --mint:#8FC3F7;
   --grad-gold:#A9CFF5;
-  --f-display:"Anek Latin","Anek Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Anek Latin","Anek Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"Anek Latin","Anek Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display:"Anek Latin",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Anek Latin",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"Anek Latin",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
+:root[data-theme="light"]{ --bg:#fff; --panel:#fff; --stroke:#9DB1C6; --stroke2:#9DB1C6; --text:#06121F; --muted:#41536A; --dim:#5A6B7F; --gold2:#1565C8; --mint:#1565C8; color-scheme:light }
+:root[data-theme="light"] :is(.ok,.step:not(.now)::before){background:#F0F6FC}
+:root[data-theme="light"] .step:not(.now)::before{background:#DCECFB}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -26,15 +33,11 @@ a{color:inherit}
 h1,h2{font-family:var(--f-display);margin:0;letter-spacing:-.01em;font-weight:300;text-transform:uppercase;text-wrap:balance}
 h1{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.15}
 h2{font-size:1.02rem;line-height:1.35;font-weight:500;text-transform:none}
-:lang(hi) h1,:lang(hi) h2{letter-spacing:0;line-height:1.35}
 p{margin:0}
 .wrap{max-width:620px;margin:0 auto;padding:20px max(18px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:36px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 1.02rem var(--f-display);letter-spacing:.12em}
 .mark{width:32px;height:32px;border-radius:10px;background:var(--grad-gold);display:grid;place-items:center;color:#1B1206;font:700 .95rem var(--f-display)}
-.lang{display:inline-flex;padding:3px;border-radius:3px;background:var(--panel);border:1px solid var(--stroke)}
-.lang button{border:0;background:transparent;color:var(--muted);font:700 .82rem var(--f-body);padding:7px 11px;border-radius:3px;cursor:pointer;min-height:34px}
-.lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 .ok{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#0B1219;border:1px solid var(--stroke);color:var(--mint);margin-bottom:18px}
 .ok svg{width:32px;height:32px}
 .sub{color:var(--muted);margin-top:10px}
@@ -57,60 +60,58 @@ p{margin:0}
 .foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.86rem}
 .foot a{color:var(--muted);text-decoration:none}
 .foot a:hover{color:var(--text)}
+.brand img{height:44px;width:auto}
+.ld{display:block} .ll,[data-theme="light"] .ld{display:none} [data-theme="light"] .ll{display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="brand" href="index.html">RENOVAR TECH</a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="lang-en" aria-pressed="true">EN</button>
-      <button type="button" id="lang-hi" aria-pressed="false">हिंदी</button>
-    </div>
+    <a class="brand" href="index.html"><img class="ld" src="assets/logo-dark.svg" width="456" height="100" alt="RENOVAR TECH"><img class="ll" src="assets/logo-light.svg" width="456" height="100" alt="RENOVAR TECH"></a>
   </div>
 
   <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <h1 data-hi="Payment हो गया। Welcome!">Payment received. Welcome aboard!</h1>
-  <p class="sub" data-hi="आपका bot तैयार है। नीचे के steps अभी कर लीजिए, licence key 24 घंटे में मिल जाएगी।">Your bot is ready. Do the steps below now and your licence key follows within 24 hours.</p>
-  <span class="pid" id="pidBox" hidden><span data-hi="Payment ID:">Payment ID:</span> <b id="pid"></b></span>
+  <h1>Payment received. Welcome aboard!</h1>
+  <p class="sub">Your bot is ready. Do the steps below now and your licence key follows within 24 hours.</p>
+  <span class="pid" id="pidBox" hidden><span>Payment ID:</span> <b id="pid"></b></span>
 
   <ol class="steps">
     <li class="step now" id="stepFile">
       <div>
-        <h2 data-hi="Bot file download कीजिए">Download your bot</h2>
-        <p data-hi="ये आपके bot की .ex5 file है। Licence key डालते ही ये trade करना शुरू करेगा; key हम WhatsApp पर भेजते हैं।">This is your bot's .ex5 file. It starts trading once you enter your licence key, which we send on WhatsApp.</p>
-        <a class="btn btn-gold" id="fileLink" href="#" download><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-hi="Bot download करें (.ex5)">Download bot (.ex5)</span></a>
+        <h2>Download your bot</h2>
+        <p>This is your bot's .ex5 file. It starts trading once you enter your licence key, which we send on WhatsApp.</p>
+        <a class="btn btn-gold" id="fileLink" href="#" download><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download bot (.ex5)</span></a>
       </div>
     </li>
     <li class="step now" id="stepGroup">
       <div>
-        <h2 data-hi="Buyers group join कीजिए">Join the buyers' group</h2>
-        <p data-hi="सिर्फ़ खरीदने वालों का private group: setup मदद, updates और settings। Payment match होने के बाद हम आपकी request approve करते हैं।">A private group only for buyers: setup help, updates and settings. We approve your request once we match your payment.</p>
-        <a class="btn btn-gold" id="groupLink" href="#" target="_blank" rel="noopener"><span data-hi="Group join करें">Join the buyers' group</span></a>
+        <h2>Join the buyers' group</h2>
+        <p>A private group only for buyers: setup help, updates and settings. We approve your request once we match your payment.</p>
+        <a class="btn btn-gold" id="groupLink" href="#" target="_blank" rel="noopener"><span>Join the buyers' group</span></a>
       </div>
     </li>
     <li class="step now">
       <div>
-        <h2 data-hi="WhatsApp पर details भेजिए">Send your details on WhatsApp</h2>
-        <p data-hi="Payment ID, कौन सा bot खरीदा (या pack के पाँच bots) और जिन MT5 accounts (5 तक) पर bot चलाना है उनके account number भेजिए। सिर्फ़ account number, password नहीं। Bot file हम WhatsApp पर ही भेजते हैं।">Send your payment ID, which bot you bought (or the five in your pack) and the MT5 account numbers (up to 5) you want the licence on. Account numbers only, never the password. We send your bot file on WhatsApp.</p>
-        <p class="num" id="numBox" hidden><span data-hi="हमारा WhatsApp:">Our WhatsApp:</span> <b id="num"></b></p>
-        <a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg><span data-hi="WhatsApp पर भेजें">Send on WhatsApp</span></a>
+        <h2>Send your details on WhatsApp</h2>
+        <p>Send your payment ID, which bot you bought (or the five in your pack) and the MT5 account numbers (up to 5) you want the licence on. Account numbers only, never the password. We send your bot file on WhatsApp.</p>
+        <p class="num" id="numBox" hidden><span>Our WhatsApp:</span> <b id="num"></b></p>
+        <a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg><span>Send on WhatsApp</span></a>
       </div>
     </li>
     <li class="step">
       <div>
-        <h2 data-hi="24 घंटे में licence key और setup call">Licence key and setup call within 24 hours</h2>
-        <p data-hi="हम licence key और settings file भेजते हैं, फिर screen-share call पर आपके MT5 में bot लगवाते हैं।">We send your licence key and settings file, then set the bot up in your MT5 with you on a screen-share call.</p>
+        <h2>Licence key and setup call within 24 hours</h2>
+        <p>We send your licence key and settings file, then set the bot up in your MT5 with you on a screen-share call.</p>
       </div>
     </li>
   </ol>
 
-  <p class="safe" data-hi="<b>Safety:</b> हम कभी आपका MT5 password, OTP या कोई extra payment नहीं माँगते। कोई माँगे, तो वो हम नहीं हैं।"><b>Safety:</b> we never ask for your MT5 password, an OTP or any extra payment. Anyone who does is not us.</p>
+  <p class="safe"><b>Safety:</b> we never ask for your MT5 password, an OTP or any extra payment. Anyone who does is not us.</p>
 
   <div class="foot">
-    <a data-link="telegram" href="#" target="_blank" rel="noopener" data-hi="Telegram पर लाइव रिज़ल्ट">Live results on Telegram</a>
+    <a data-link="telegram" href="#" target="_blank" rel="noopener">Live results on Telegram</a>
     <a href="policies.html#refund">Refund policy</a>
-    <a href="policies.html#contact" data-hi="संपर्क">Contact</a>
+    <a href="policies.html#contact">Contact</a>
   </div>
 </div>
 
@@ -139,21 +140,6 @@ p{margin:0}
   if (S.buyersGroup) g.href = S.buyersGroup; else document.getElementById("stepGroup").hidden = true;
 
   document.querySelectorAll('[data-link="telegram"]').forEach(function(a){ if (S.telegram) a.href = S.telegram; else a.hidden = true; });
-
-  function setLang(l){
-    document.documentElement.lang = l === "hi" ? "hi" : "en";
-    document.querySelectorAll("[data-hi]").forEach(function(el){
-      if (!el.hasAttribute("data-en")) el.setAttribute("data-en", el.innerHTML);
-      el.innerHTML = l === "hi" ? el.getAttribute("data-hi") : el.getAttribute("data-en");
-    });
-    document.getElementById("lang-en").setAttribute("aria-pressed", l !== "hi");
-    document.getElementById("lang-hi").setAttribute("aria-pressed", l === "hi");
-    try { localStorage.setItem("lang", l); } catch(e){}
-  }
-  document.getElementById("lang-en").addEventListener("click", function(){ setLang("en"); });
-  document.getElementById("lang-hi").addEventListener("click", function(){ setLang("hi"); });
-  var saved = "en"; try { saved = localStorage.getItem("lang") || "en"; } catch(e){}
-  if (saved === "hi") setLang("hi");
 })();
 </script>
 </body>

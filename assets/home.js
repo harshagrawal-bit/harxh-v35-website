@@ -1,4 +1,5 @@
-/* Home page: the bots, the portfolio builder, pricing. All figures come from the MT5 reports shown on the page. */
+/* Home page: the bots, the portfolio builder, pricing. All figures come from the MT5 reports shown on the page.
+   Test amounts are shown in rupees, number for number, for cent accounts; the tests themselves ran in dollars. Prices stay in dollars. */
 (function () {
   var S = window.SITE || {}, D = window.DESK, $ = function (id) { return document.getElementById(id); };
   var GOLD = { c: "", t: "Gold" }, NAS = { c: "nas", t: "Nasdaq 100" }, BTC = { c: "btc", t: "Bitcoin" };
@@ -23,11 +24,11 @@
       shots: [{ t: "2024 – 2026", id: "noise-2024-26", lot: "0.37 – 0.71", dep: 10000, net: 2881.68, pf: "1.26", win: "40.0%", tr: 608, dd: "11.3%", q: ONE }] },
     { k: "box", name: "Red/Black Box", mk: [GOLD, BTC], y: ["+15.8%", "+18.9%"], drop: "9.8%",
       d: "Trades breakouts on gold, and on Bitcoin buys when a failed breakout comes back. It holds for a day or two behind a trailing stop.",
-      n: "Our newest bot, and its rules were tuned on these same years. On a $5,000 account at half the risk, the 2026 gold test made only $385.",
-      shots: [{ t: "Gold 2025", id: "box-gold-2025", lot: "0.05 – 0.76", dep: 50000, net: 15343.88, pf: "1.72", win: "43.8%", tr: 89, dd: "9.8%", q: REAL }, { t: "Gold 2026", id: "box-gold-2026", lot: "0.01 – 0.34", dep: 50000, net: 16130.22, pf: "2.10", win: "42.7%", tr: 68, dd: "8.2%", q: REAL }, { t: "BTC 2025", id: "box-btc-2025", lot: "0.06 – 0.85", dep: 50000, net: 495.20, pf: "1.07", win: "41.0%", tr: 39, dd: "7.7%", q: REAL }, { t: "BTC 2026", id: "box-btc-2026", lot: "0.12 – 1.29", dep: 50000, net: 2777.87, pf: "1.28", win: "27.3%", tr: 44, dd: "8.5%", q: REAL }] },
+      n: "Our newest bot, and its rules were tuned on these same years. On a ₹5,000 account at half the risk, the 2026 gold test made only ₹385.",
+      shots: [{ t: "Gold 2025", id: "box-gold-2025", lot: "0.05 – 0.76", dep: 50000, net: 15343.88, pf: "1.72", win: "43.8%", tr: 89, dd: "9.8%", q: REAL }, { t: "Gold 2026", id: "box-gold-2026", lot: "0.01 – 0.34", dep: 50000, net: 16130.22, pf: "2.10", win: "42.7%", tr: 68, dd: "8.2%", q: REAL }] },
     { k: "swing", name: "Swing Breaker", mk: [GOLD], y: ["–", "+73.3%"], drop: "5.3%",
       d: "Trades gold at its hourly turning points. When price breaks the last swing, it goes with it and trails the stop very closely.",
-      n: "Keep the lot small. The 2026 test ran 0.01 lot on $1,000. At 0.10 lot on the same $1,000, the 2025 test lost the whole account.",
+      n: "Keep the lot small. The 2026 test ran 0.01 lot on ₹1,000. At 0.10 lot on the same ₹1,000, the 2025 test lost the whole account.",
       shots: [{ t: "2025", id: "swing-2025", lot: "0.01", dep: 5000, net: 130.37, pf: "1.17", win: "71.7%", tr: 495, dd: "2.2%", q: REAL }, { t: "2026", id: "swing-2026", lot: "0.01", dep: 1000, net: 733.30, pf: "1.72", win: "77.3%", tr: 480, dd: "5.3%", q: REAL }] }
   ];
   var BY = {}; BOTS.forEach(function (b) { BY[b.k] = b; });
@@ -40,7 +41,7 @@
     tick: '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4l3 3 6-6.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
   var HEALTH = { Good: ["good", "On track"], Warning: ["warn", "Watch"], Off: ["bad", "Below range"] };
-  function usd(v, d) { return (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function rs(v, d) { return (v < 0 ? "−₹" : "₹") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   function buyLink(b) { return S.razorpay || HX.wa("Hi, I want to buy " + b.name + " ($" + (S.price || "125") + ")."); }
 
   var IC = { wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>' };
@@ -78,7 +79,7 @@
   function best(b) { return b.shots.reduce(function (m, s, j) { return s.net / s.dep > b.shots[m].net / b.shots[m].dep ? j : m; }, 0); }
   function body(b, host) {
     var x = D.bots[b.k], i = b.k in pickShot ? pickShot[b.k] : best(b), s = b.shots[i], pos = s.net >= 0;
-    var rows = [["Test account", usd(s.dep)], ["Lot size", s.lot], ["Net result", (pos ? "+" : "") + usd(s.net, 2)], ["Worst drop", s.dd], ["Trades", s.tr], ["Winning trades", s.win], ["Earned per $1 lost", "$" + s.pf]];
+    var rows = [["Test account", rs(s.dep)], ["Lot size", s.lot], ["Net result", (pos ? "+" : "") + rs(s.net, 2)], ["Worst drop", s.dd], ["Trades", s.tr], ["Winning trades", s.win], ["Earned per ₹1 lost", "₹" + s.pf]];
     var loss = x.mc.loss < 1 ? "fewer than 1" : Math.round(x.mc.loss);
     host.innerHTML = '<div class="side"><p>' + b.d + '</p><dl class="facts">' + rows.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("") + '</dl><div class="know"><b>' + "Good to know" + "</b>" + b.n + '</div><div class="btn-row">' + contact(b) + '</div></div><div class="main"><div><div class="shotbar"><div class="seg" role="group" aria-label="' + "Test period" + '"></div></div><button class="paper" type="button"><img alt=""></button><button class="paper" type="button"><img alt=""></button><p class="cap"></p></div><div class="duo"><div class="chart"><h4>' + "Is it still healthy?" + "</h4><p>" + "Its latest 100 trades, against 2,000 shuffles of the trades before them. Inside the band is normal." + '</p><div class="plot h"></div><div class="key"><span><i></i>' + "Latest 100 trades" + '</span><span><i class="b"></i>' + "Normal range" + '</span></div></div><div class="chart"><h4>' + "What could a year look like?" + "</h4><p>" + ("A Monte Carlo test: 4,000 simulated years. In " + loss + " of 100 the year ended in a loss; in the rough ones the account fell " + x.mc.dd + "% or more.") + '</p><div class="plot m"></div><div class="key"><span><i></i>' + "Middle result" + '</span><span><i class="b"></i>' + "9 in 10 simulated years" + "</span></div></div></div></div>";
     var seg = host.querySelector(".seg");

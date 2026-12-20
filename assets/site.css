@@ -186,6 +186,23 @@ dialog.zoom img{width:100%;min-width:760px;padding:20px}
 dialog.zoom button{position:sticky;top:10px;left:calc(100% - 100px);margin:10px 10px 0;z-index:2;border:0;border-radius:var(--r);background:var(--pine);color:var(--on);font:600 1rem var(--f);min-height:42px;padding:2px 18px 0;cursor:pointer}
 
 /* charts */
+.yrs{list-style:none;margin:16px 0 0;padding:0;display:flex;gap:6px}
+.yrs li{flex:1 1 0;min-width:0;max-width:92px;position:relative;height:176px;text-align:center;font-size:1rem;line-height:1.2}
+.yrs li i{position:absolute;left:12%;right:12%;bottom:calc(46px + var(--a)*100px);height:max(2px,calc(var(--s)*100px));background:var(--green);border-radius:3px 3px 0 0}
+.yrs li.neg i{background:var(--dim);border-radius:0 0 3px 3px}
+.yrs li b{position:absolute;left:0;right:0;bottom:calc(50px + (var(--a) + var(--s))*100px);font-weight:600;color:var(--ink);white-space:nowrap}
+.yrs li.neg b{bottom:calc(50px + (var(--a) + var(--s))*100px)}
+.yrs li span{position:absolute;left:0;right:0;bottom:8px;color:var(--muted)}
+.chart.yrbox>p{min-height:0}
+.yrbox>.yn{font-size:.98rem;color:var(--dim);margin-top:8px}
+@media (max-width:640px){
+  .yrs{display:grid;gap:7px}
+  .yrs li{display:grid;grid-template-columns:44px 1fr 62px;align-items:center;gap:8px;height:22px;max-width:none;text-align:left}
+  .yrs li span,.yrs li b,.yrs li.neg b{position:static}
+  .yrs li b{text-align:right}
+  .yrs li i{position:static;height:14px;margin-left:calc(var(--a)*100%);width:max(2px,calc(var(--s)*100%));border-radius:0 3px 3px 0}
+  .yrs li.neg i{border-radius:3px 0 0 3px}
+}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .chart{border:1.5px solid var(--line);border-radius:var(--r);padding:17px 18px 15px;min-width:0}
 .chart h4{margin:0 0 3px;font-weight:600;font-size:1.16rem;line-height:1.25}
@@ -380,3 +397,8 @@ footer p{max-width:112ch;line-height:1.45}
 :root[data-theme="light"] .hero{background-image:url(horizon-light.webp)}
 :root[data-theme="light"] :is(h1,h2){font-weight:300}
 @media(max-width:760px){:root .hero{background:var(--paper) url(horizon-m.webp) 70% 100%/cover no-repeat} :root[data-theme="light"] .hero{background-image:url(horizon-light-m.webp)} .nav{gap:14px} .brand img{height:40px} .theme span{display:none} .theme button{padding:0 13px;min-height:40px} .theme svg{margin:0;width:18px;height:18px} :root .avatar-ph{padding:6px} :root .brand{font-size:1.02rem;letter-spacing:.1em} .hero .wrap{padding-bottom:190px}}
+
+/* market headings in the bot list, and the select-all button */
+.grp{margin:0;padding:22px 18px 10px;font-weight:600;font-size:1.16rem;color:var(--ink);border-top:1px solid var(--line)}
+.bots .grp:first-child{border-top:0}
+:root .pick button.all{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px;border-color:transparent}

@@ -42,7 +42,7 @@
   /* ---------- the numbers ---------- */
   var D = window.DESK;
   if (D) {
-    HX.keys = ["octave", "daybreak", "ridge", "noise", "box", "swing"];
+    HX.keys = ["octave", "daybreak", "ridge", "swing", "sbh1", "hsq", "gold4h", "golddaily", "box", "noise", "ibs", "spdip", "monday", "cryptomom", "btc4h", "btc1h", "flows"];
     var dd = HX.dd = function (x) { var c = 0, m = 0, w = 0; for (var i = 0; i < x.length; i++) { c += x[i]; if (c > m) m = c; if (c - m < w) w = c - m; } return -w; };
     HX.day = {};                                   /* daily result of each bot, sized so its own worst drop is 5% */
     HX.keys.forEach(function (k) { var r = D.bots[k].d.map(function (v) { return v / 1e5; }), s = 0.05 / dd(r); HX.day[k] = r.map(function (v) { return v * s; }); });
@@ -51,7 +51,8 @@
     HX.under = function (x) { var c = 0, m = 0; return x.map(function (v) { c += v; if (c > m) m = c; return (c - m) * 100; }); };
     var weeks = function (x) { var o = []; for (var i = 0; i < x.length; i += 5) { var v = 0; for (var j = i; j < Math.min(i + 5, x.length); j++) v += x[j]; o.push(v); } return o; };
     HX.corr = function (a, b) {
-      a = weeks(HX.day[a]); b = weeks(HX.day[b]); var n = a.length, ma = 0, mb = 0, i; for (i = 0; i < n; i++) { ma += a[i] / n; mb += b[i] / n; }
+      var f = Math.max(D.bots[a].f || 0, D.bots[b].f || 0);   /* only the weeks both bots were tested */
+      a = weeks(HX.day[a].slice(f)); b = weeks(HX.day[b].slice(f)); var n = a.length, ma = 0, mb = 0, i; for (i = 0; i < n; i++) { ma += a[i] / n; mb += b[i] / n; }
       var x = 0, y = 0, z = 0; for (i = 0; i < n; i++) { x += (a[i] - ma) * (b[i] - mb); y += (a[i] - ma) * (a[i] - ma); z += (b[i] - mb) * (b[i] - mb); } return x / Math.sqrt(y * z);
     };
     HX.months = function (x) { var m = {}; x.forEach(function (v, i) { var k = D.dates[i].slice(0, 4); m[k] = (m[k] || 0) + v; }); return Object.keys(m).map(function (k) { return m[k]; }); };

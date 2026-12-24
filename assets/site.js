@@ -14,7 +14,7 @@
   document.querySelectorAll("[data-link]").forEach(function (a) {
     var u = links[a.getAttribute("data-link")];
     if (u) a.href = u; else if (a.hasAttribute("data-hide-empty")) a.hidden = true;
-    else { a.removeAttribute("target"); a.href = "index.html#pricing"; }
+    else { a.removeAttribute("target"); a.href = "pricing.html"; }
   });
   document.querySelectorAll("[data-link-wrap]").forEach(function (e) { e.hidden = !links[e.getAttribute("data-link-wrap")]; });
   var vals = Object.assign({}, S, { whatsappPretty: S.whatsappNumber ? "+" + S.whatsappNumber.replace(/^(\d{2})(\d{5})(\d+)$/, "$1 $2 $3") : "" });
@@ -42,7 +42,7 @@
   /* ---------- the numbers ---------- */
   var D = window.DESK;
   if (D) {
-    HX.keys = ["octave", "daybreak", "ridge", "swing", "sbh1", "hsq", "gold4h", "golddaily", "box", "noise", "ibs", "spdip", "monday", "cryptomom", "btc4h", "btc1h", "flows"];
+    HX.keys = ["sbh1", "gold4h", "swing", "daybreak", "spdip", "ibs", "btc1h", "cryptomom"];   /* the eight bots on the site */
     var dd = HX.dd = function (x) { var c = 0, m = 0, w = 0; for (var i = 0; i < x.length; i++) { c += x[i]; if (c > m) m = c; if (c - m < w) w = c - m; } return -w; };
     HX.day = {};                                   /* daily result of each bot, sized so its own worst drop is 5% */
     HX.keys.forEach(function (k) { var r = D.bots[k].d.map(function (v) { return v / 1e5; }), s = 0.05 / dd(r); HX.day[k] = r.map(function (v) { return v * s; }); });

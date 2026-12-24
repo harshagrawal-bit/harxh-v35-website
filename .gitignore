@@ -1,2 +1,9 @@
 .vscode/
 __pycache__/
+downloads/
+*.ex5
+*.ex4
+*.mq5
+*.mq4
+*.mqh
+*.set

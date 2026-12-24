@@ -21,9 +21,11 @@ window.SITE = {
   // Razorpay payment links (https://rzp.io/... or https://pages.razorpay.com/...).
   // Empty = the Buy button opens WhatsApp instead, with the chosen bots already in the message.
   razorpay: "",           // one bot
+  razorpayRent: "",       // renting one bot, monthly
   razorpayPack: "",       // not used: the 5-bot pack was dropped in December 2026
   // Prices in US dollars
   price: "125",           // one bot
+  rentPrice: "10",        // renting one bot, per month (no profit split)
   packPrice: "500",       // not used: the 5-bot pack was dropped in December 2026
   // Public live-account tracking page (Myfxbook / FXBlue). Empty = hidden.
   liveTracking: "",

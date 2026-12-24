@@ -118,10 +118,11 @@
 
   function rs(v, d) { return (v < 0 ? "−₹" : "₹") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   function buyLink(b) { return S.razorpay || HX.wa("Hi, I want to buy " + b.name + " ($" + (S.price || "125") + ")."); }
+  function rentLink(b) { return S.razorpayRent || HX.wa("Hi, I want to rent " + b.name + " for $" + (S.rentPrice || "10") + " a month."); }
   function markets(b) { return b.mk.map(function (m) { return m.t; }).join(" · "); }
-  function contact(b) {   /* buy, try, ask */
+  function contact(b) {   /* buy, rent, try, ask */
     var A = ' target="_blank" rel="noopener" href="';
-    return '<a class="btn btn-y"' + A + buyLink(b) + '">' + "Buy for $" + (S.price || "125") + '</a><a class="btn btn-a"' + A + HX.wa("Hi, I want the 7-day free demo of " + b.name + ".") + '">' + "Free demo" + '</a><a class="btn btn-wa"' + A + HX.wa("Hi, I have a question about " + b.name + ".") + '">' + IC.wa + "WhatsApp</a>";
+    return '<a class="btn btn-y"' + A + buyLink(b) + '">' + "Buy for $" + (S.price || "125") + '</a><a class="btn btn-b"' + A + rentLink(b) + '">' + "Rent $" + (S.rentPrice || "10") + "/month" + '</a><a class="btn btn-a"' + A + HX.wa("Hi, I want the 7-day free demo of " + b.name + ".") + '">' + "Free demo" + '</a><a class="btn btn-wa"' + A + HX.wa("Hi, I have a question about " + b.name + ".") + '">' + IC.wa + "WhatsApp</a>";
   }
   function spark(k) {
     var a = HX.cum(D.bots[k].d.map(function (v) { return v / 1e5; })), lo = Math.min.apply(0, a), hi = Math.max.apply(0, a), p = "";
@@ -135,5 +136,5 @@
     BOTS.forEach(function (b) { var bt = document.createElement("button"); bt.type = "button"; bt.setAttribute("aria-pressed", arr.indexOf(b.k) >= 0); bt.innerHTML = (plain ? "" : ICON.tick) + "<span>" + b.name + "</span>"; bt.addEventListener("click", function () { cb(b.k); }); host.appendChild(bt); });
   }
   window.RB = { BOTS: BOTS, BY: BY, RANKED: RANKED, TOP: TOP, MARKETS: ["Gold", "Indices", "Crypto"], ICON: ICON, HEALTH: HEALTH, IC: IC, REAL: REAL, ONE: ONE,
-    rs: rs, buyLink: buyLink, markets: markets, contact: contact, spark: spark, status: status, toggles: toggles };
+    rs: rs, buyLink: buyLink, rentLink: rentLink, markets: markets, contact: contact, spark: spark, status: status, toggles: toggles };
 })();

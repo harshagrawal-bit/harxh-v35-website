@@ -1,0 +1,6 @@
+# Files kept in the repo but never served on the website
+social/
+downloads/
+colour-samples/
+*.py
+*.md

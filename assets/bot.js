@@ -16,7 +16,7 @@
 
   function frame() {
     var i = R.RANKED.indexOf(b), prev = R.RANKED[i - 1], next = R.RANKED[i + 1];
-    var K = [["2025", b.y[0]], ["2026 so far", b.y[1]], ["Worst drop", b.drop], ["Profit ÷ drop", b.score.toFixed(1)]];
+    var K = [["2025", b.y[0]], ["2026 so far", b.y[1]], ["Worst drop", b.drop], ["Price", "$" + ((window.SITE || {}).price || "125") + " <small>or $" + ((window.SITE || {}).rentPrice || "10") + "/mo</small>"]];
     var fine = ["These are backtests, not live trading."];
     if (NEW.indexOf(b.k) >= 0) fine.push("This bot joined in December 2026 and has no live record yet.");
     fine.push("Rupee amounts are for a cent account: the tests ran in dollars, and the same numbers are shown in rupees.");
@@ -24,7 +24,7 @@
     $("botpage").innerHTML =
       '<div class="crumbs"><a href="index.html#bots">' + "← All " + R.BOTS.length + " bots" + "</a><span>" + "Rank " + b.rank + " of " + R.BOTS.length + "</span></div>" +
       '<div class="bhead"><div><h1>' + b.name + '</h1><p class="mk">' + R.markets(b) + "</p></div>" + R.status(b) + "</div>" +
-      '<div class="kpis">' + K.map(function (k) { return "<div><span>" + k[0] + "</span><b>" + k[1] + "</b></div>"; }).join("") + "</div>" +
+      '<div class="kpis">' + K.map(function (k, j) { return "<div" + (j === 3 ? ' class="pz"' : "") + "><span>" + k[0] + "</span><b>" + k[1] + "</b></div>"; }).join("") + "</div>" +
       '<p class="lede bd">' + b.d + "</p>" +
       '<div class="btn-row buy">' + R.contact(b) + "</div>" +
       '<div class="seg tabs" role="tablist" aria-label="About this bot">' + TABS.map(function (t) { return '<button type="button" role="tab" id="t-' + t[0] + '" aria-controls="panel" data-t="' + t[0] + '">' + t[1] + "</button>"; }).join("") + "</div>" +

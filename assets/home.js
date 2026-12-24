@@ -11,7 +11,8 @@
   }
 
   /* ---------- compare: one short row per bot ---------- */
-  var mkt = "All", by = "rank";
+  var mkt = "All", by = "rank", S = window.SITE || {};
+  var PRICE = "$" + (S.price || "125") + " <small>or $" + (S.rentPrice || "10") + "/mo</small>";
   function n(v) { return v === "–" ? -1e9 : parseFloat(v.replace("+", "")); }   /* not tested sorts last */
   var SORT = {
     rank: ["Best overall", function (a, b) { return a.rank - b.rank; }],
@@ -39,11 +40,11 @@
     controls();
     $("cmpctl").querySelectorAll(".chips button").forEach(function (bt) { bt.setAttribute("aria-pressed", bt.dataset.m === mkt); });
     var list = R.BOTS.filter(function (b) { return mkt === "All" || b.market === mkt; }).sort(SORT[by][1]);
-    var head = '<div class="cr ch" aria-hidden="true"><span class="rk">#</span><span>Bot</span><span class="v">2025</span><span class="v">2026</span><span class="v"><span class="lg">Worst </span>drop</span><span class="v sc">Profit ÷ drop</span><span></span></div>';
+    var head = '<div class="cr ch" aria-hidden="true"><span class="rk">#</span><span>Bot</span><span class="v">2025</span><span class="v">2026</span><span class="v"><span class="lg">Worst </span>drop</span><span class="v sc">Price</span><span></span></div>';
     $("cmp").innerHTML = head + list.map(function (b) {
       var h = R.HEALTH[b.health], warn = b.health === "Good" ? "" : ' · <span class="st ' + h[0] + '">' + R.ICON[h[0]] + h[1] + "</span>";
       return '<a class="cr" href="' + page(b) + '"><span class="rk">' + b.rank + '</span><span class="who"><span class="nm">' + b.name + '</span><span class="sub">' + R.markets(b) + warn + '</span></span>' +
-        '<span class="v">' + b.y[0] + '</span><span class="v">' + b.y[1] + '</span><span class="v">' + b.drop + '</span><span class="v sc">' + b.score.toFixed(1) + '</span><span class="go" aria-hidden="true">' + R.ICON.chev + "</span></a>";
+        '<span class="v">' + b.y[0] + '</span><span class="v">' + b.y[1] + '</span><span class="v">' + b.drop + '</span><span class="v sc pr2">' + PRICE + '</span><span class="go" aria-hidden="true">' + R.ICON.chev + "</span></a>";
     }).join("") +
       '<div class="more"><p><b>' + "Want a different bot?" + "</b> " + "These are our best " + R.BOTS.length + ". We have more for gold, indices, crypto and currencies. Ask us and we'll send their tests." + '</p><a class="btn btn-wa" target="_blank" rel="noopener" href="' + HX.wa("Hi, I'd like to see your other bots.") + '">' + R.IC.wa + "<span>" + "Ask for more bots" + "</span></a></div>";
   }

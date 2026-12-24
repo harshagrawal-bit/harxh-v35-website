@@ -44,7 +44,7 @@
     $("cmp").innerHTML = head + list.map(function (b) {
       var h = R.HEALTH[b.health], warn = b.health === "Good" ? "" : ' · <span class="st ' + h[0] + '">' + R.ICON[h[0]] + h[1] + "</span>";
       return '<a class="cr" href="' + page(b) + '"><span class="rk">' + b.rank + '</span><span class="who"><span class="nm">' + b.name + '</span><span class="sub">' + R.markets(b) + warn + '</span></span>' +
-        '<span class="v">' + b.y[0] + '</span><span class="v">' + b.y[1] + '</span><span class="v">' + b.drop + '</span><span class="v sc pr2">' + PRICE + '</span><span class="go" aria-hidden="true">' + R.ICON.chev + "</span></a>";
+        '<span class="v">' + b.y[0] + '</span><span class="v">' + b.y[1] + '</span><span class="v">' + b.drop + '</span><span class="v sc pr2"><span class="pbox">' + PRICE + '</span></span><span class="go" aria-hidden="true">' + R.ICON.chev + "</span></a>";
     }).join("") +
       '<div class="more"><p><b>' + "Want a different bot?" + "</b> " + "These are our best " + R.BOTS.length + ". We have more for gold, indices, crypto and currencies. Ask us and we'll send their tests." + '</p><a class="btn btn-wa" target="_blank" rel="noopener" href="' + HX.wa("Hi, I'd like to see your other bots.") + '">' + R.IC.wa + "<span>" + "Ask for more bots" + "</span></a></div>";
   }

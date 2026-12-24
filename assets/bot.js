@@ -16,7 +16,7 @@
 
   function frame() {
     var i = R.RANKED.indexOf(b), prev = R.RANKED[i - 1], next = R.RANKED[i + 1];
-    var K = [["2025", b.y[0]], ["2026 so far", b.y[1]], ["Worst drop", b.drop], ["Price", "$" + ((window.SITE || {}).price || "125") + " <small>or $" + ((window.SITE || {}).rentPrice || "10") + "/mo</small>"]];
+    var K = [["2025", b.y[0]], ["2026 so far", b.y[1]], ["Worst drop", b.drop], ["Price", "$" + ((window.SITE || {}).price || "150") + " <small>or $" + ((window.SITE || {}).rentPrice || "15") + "/mo</small>"]];
     var fine = ["These are backtests, not live trading."];
     if (NEW.indexOf(b.k) >= 0) fine.push("This bot joined in December 2026 and has no live record yet.");
     fine.push("Rupee amounts are for a cent account: the tests ran in dollars, and the same numbers are shown in rupees.");

@@ -1,4 +1,4 @@
-/* Pricing page: buy a bot for $125, or rent one monthly. */
+/* Pricing page: buy a bot for $150, or rent one monthly. */
 (function () {
   var R = window.RB, $ = function (id) { return document.getElementById(id); };
   function price() {

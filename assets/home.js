@@ -12,7 +12,7 @@
 
   /* ---------- compare: one short row per bot ---------- */
   var mkt = "All", by = "rank", S = window.SITE || {};
-  var PRICE = "$" + (S.price || "125") + " <small>or $" + (S.rentPrice || "10") + "/mo</small>";
+  var PRICE = "$" + (S.price || "150") + " <small>or $" + (S.rentPrice || "15") + "/mo</small>";
   function n(v) { return v === "–" ? -1e9 : parseFloat(v.replace("+", "")); }   /* not tested sorts last */
   var SORT = {
     rank: ["Best overall", function (a, b) { return a.rank - b.rank; }],
